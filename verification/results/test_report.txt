@@ -1,0 +1,32 @@
+test_bayesian_martingale (test_reference.TestReference.test_bayesian_martingale) ... ok
+test_capacity (test_reference.TestReference.test_capacity) ... ok
+test_capacity_fulfillment (test_reference.TestReference.test_capacity_fulfillment) ... ok
+test_exact_tree (test_reference.TestReference.test_exact_tree) ... ok
+test_high_spread (test_reference.TestReference.test_high_spread) ... ok
+test_impossible (test_reference.TestReference.test_impossible) ... ok
+test_independent_oracle (test_reference.TestReference.test_independent_oracle) ... ok
+test_information (test_reference.TestReference.test_information) ... ok
+test_initial (test_reference.TestReference.test_initial) ... ok
+test_invalid_experiment (test_reference.TestReference.test_invalid_experiment) ... ok
+test_kernel (test_reference.TestReference.test_kernel) ... ok
+test_known_event (test_reference.TestReference.test_known_event) ... ok
+test_known_value (test_reference.TestReference.test_known_value) ... ok
+test_ledger (test_reference.TestReference.test_ledger) ... ok
+test_no_event (test_reference.TestReference.test_no_event) ... ok
+test_perfect_event_disclosure (test_reference.TestReference.test_perfect_event_disclosure) ... ok
+test_perfect_signal (test_reference.TestReference.test_perfect_signal) ... ok
+test_pool_threshold (test_reference.TestReference.test_pool_threshold) ... ok
+test_quote_zero_profit (test_reference.TestReference.test_quote_zero_profit) ... ok
+test_random_signal (test_reference.TestReference.test_random_signal) ... ok
+test_uninformative_news (test_reference.TestReference.test_uninformative_news) ... ok
+test_validation (test_reference.TestReference.test_validation) ... ok
+test_voi_variance (test_reference.TestReference.test_voi_variance) ... ok
+test_witness (test_reference.TestReference.test_witness) ... ok
+test_zero_budget_and_high_cost (test_reference.TestReference.test_zero_budget_and_high_cost) ... ok
+test_zero_informed (test_reference.TestReference.test_zero_informed) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.162s
+
+OK
+Exact strategy enumeration nodes: 124

@@ -1,0 +1,112 @@
+{
+  "base": {
+    "T": 24,
+    "event": 0.15,
+    "mu": 0.5,
+    "qs": [
+      0.6
+    ],
+    "cost": 0.01,
+    "sensor_q": 0.8,
+    "budget": 1,
+    "tick": 6
+  },
+  "train_environments": [
+    "uncertain",
+    "known_event",
+    "capacity",
+    "correlated"
+  ],
+  "validation_environments": [
+    {
+      "name": "V-alt-rare",
+      "config": {
+        "event": 0.09,
+        "mu": 0.58
+      }
+    },
+    {
+      "name": "V-alt-mix",
+      "config": {
+        "event": 0.28,
+        "mu": 0.53,
+        "rho": 0.4,
+        "cap": 5
+      }
+    }
+  ],
+  "holdout_environments": [
+    {
+      "name": "H2-rare",
+      "config": {
+        "event": 0.14,
+        "mu": 0.52,
+        "qs": [
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "H2-common",
+      "config": {
+        "event": 0.42,
+        "mu": 0.62,
+        "qs": [
+          0.72
+        ],
+        "rho": 0.55
+      }
+    },
+    {
+      "name": "H2-cap",
+      "config": {
+        "event": 0.27,
+        "mu": 0.58,
+        "qs": [
+          0.64
+        ],
+        "cap": 4
+      }
+    }
+  ],
+  "policies": [
+    "none",
+    {
+      "name": "fixed_event_1",
+      "config": {
+        "policy": "fixed_event",
+        "tick": 1
+      }
+    },
+    {
+      "name": "fixed_event_6",
+      "config": {
+        "policy": "fixed_event",
+        "tick": 6
+      }
+    },
+    {
+      "name": "fixed_event_12",
+      "config": {
+        "policy": "fixed_event",
+        "tick": 12
+      }
+    },
+    {
+      "name": "fixed_sign_6",
+      "config": {
+        "policy": "fixed_sign",
+        "tick": 6
+      }
+    },
+    "pool_event",
+    "adaptive",
+    "pool_voi",
+    "random_event"
+  ],
+  "seed": 740000,
+  "train_seeds": 200,
+  "validation_seeds": 200,
+  "holdout_seeds": 700,
+  "workers": 2
+}

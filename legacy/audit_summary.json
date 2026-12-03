@@ -1,0 +1,57 @@
+{
+  "archives": {
+    "marketmind-a7bdeacae4484a7693521662e950173f.zip": "e3b36611180500114c5c3817beaaa09d879180890cf96361ea61507b7e026e70",
+    "MarketMind_V2.1.1_UI.zip": "7e5f385c9fdd602a3b22361c45e34bc20ec16b73b691de6a1d29a10bf8ee7e64"
+  },
+  "rows": 7000,
+  "phase_counts": {
+    "train": 6000,
+    "holdout": 1000
+  },
+  "winner": "baseline",
+  "confirmation_status": "no_candidate",
+  "training_means": {
+    "baseline": {
+      "count": 500,
+      "wrong_herd_rate": 0.04945,
+      "trade_rate": 0.45635,
+      "capacity_rate": 0.85825,
+      "brier_path": 0.1298695089079958,
+      "dealer_net": 0.39955003397348426
+    },
+    "cue_0": {
+      "count": 500,
+      "wrong_herd_rate": 0.00475,
+      "trade_rate": 0.39105,
+      "capacity_rate": 0.98795,
+      "brier_path": 0.12173437932699568,
+      "dealer_net": 0.027471044875853154
+    },
+    "grid_10": {
+      "count": 500,
+      "wrong_herd_rate": 0.0332,
+      "trade_rate": 0.43575,
+      "capacity_rate": 0.88655,
+      "brier_path": 0.1253239840159696,
+      "dealer_net": 0.2596140909974575
+    },
+    "verification": {
+      "count": 500,
+      "wrong_herd_rate": 0.0562,
+      "trade_rate": 0.45795,
+      "capacity_rate": 0.8633,
+      "brier_path": 0.11154277662345657,
+      "dealer_net": 0.4394866907316049
+    },
+    "skew": {
+      "count": 500,
+      "wrong_herd_rate": 0.07,
+      "trade_rate": 0.5068,
+      "capacity_rate": 0.95735,
+      "brier_path": 0.12942899883074524,
+      "dealer_net": 0.48596164015983906
+    }
+  },
+  "duplicate_keys": 0,
+  "seed_overlap": 0
+}

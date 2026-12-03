@@ -1,0 +1,1 @@
+{"base":{"T":24,"mu":0.5,"event":0.15,"qs":[0.6],"tick":6},"environments":["uncertain","capacity"],"sweep":{"event":[0.1,0.2],"mu":{"start":0.2,"stop":0.6,"step":0.2}},"policies":["none","fixed_event","pool_event","adaptive"],"seeds":100,"seed":870000,"workers":2}

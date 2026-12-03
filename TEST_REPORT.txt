@@ -1,0 +1,100 @@
+V3 ENGINE TESTS
+test_checkpoint_parallel_export (test_engine.BatchTests.test_checkpoint_parallel_export) ... ok
+test_disjoint_protocol (test_engine.BatchTests.test_disjoint_protocol) ... ok
+test_no_informed (test_engine.BatchTests.test_no_informed) ... ok
+test_plan_reject (test_engine.BatchTests.test_plan_reject) ... ok
+test_range (test_engine.BatchTests.test_range) ... ok
+test_stats (test_engine.BatchTests.test_stats) ... ok
+test_exact_tree_final (test_engine.EngineTests.test_exact_tree_final) ... ok
+test_expensive (test_engine.EngineTests.test_expensive) ... ok
+test_keyed_types (test_engine.EngineTests.test_keyed_types) ... ok
+test_monte_carlo_oracle (test_engine.EngineTests.test_monte_carlo_oracle) ... ok
+test_public_policy (test_engine.EngineTests.test_public_policy) ... ok
+test_replay_and_ledger (test_engine.EngineTests.test_replay_and_ledger) ... ok
+test_sides (test_engine.EngineTests.test_sides) ... ok
+test_uninformative (test_engine.EngineTests.test_uninformative) ... ok
+test_zero_budget (test_engine.EngineTests.test_zero_budget) ... ok
+test_arbitrary_beliefs (test_engine.MathTests.test_arbitrary_beliefs) ... ok
+test_full_correlation (test_engine.MathTests.test_full_correlation) ... ok
+test_impossible (test_engine.MathTests.test_impossible) ... ok
+test_invalid (test_engine.MathTests.test_invalid) ... ok
+test_known_event (test_engine.MathTests.test_known_event) ... ok
+test_long_precision (test_engine.MathTests.test_long_precision) ... ok
+test_near_tie (test_engine.MathTests.test_near_tie) ... ok
+test_no_event (test_engine.MathTests.test_no_event) ... ok
+test_oracle_parity (test_engine.MathTests.test_oracle_parity) ... ok
+test_perfect_event (test_engine.MathTests.test_perfect_event) ... ok
+test_q3_threshold (test_engine.MathTests.test_q3_threshold) ... ok
+test_voi (test_engine.MathTests.test_voi) ... ok
+test_witness (test_engine.MathTests.test_witness) ... ok
+test_zero_info (test_engine.MathTests.test_zero_info) ... ok
+
+----------------------------------------------------------------------
+Ran 29 tests in 14.873s
+
+OK
+MC vs oracle trade_rate 0.863667 0.862504 bound 0.03265
+MC vs oracle capacity_rate 0.736167 0.734964 bound 0.03265
+MC vs oracle path_mse 0.484319 0.488812 bound 0.13061
+Independent residual/martingale checks: 240
+Independent exhaustive + reference parity nodes: 124
+
+MATHEMATICAL ORACLE TESTS
+test_bayesian_martingale (test_reference.TestReference.test_bayesian_martingale) ... ok
+test_capacity (test_reference.TestReference.test_capacity) ... ok
+test_capacity_fulfillment (test_reference.TestReference.test_capacity_fulfillment) ... ok
+test_exact_tree (test_reference.TestReference.test_exact_tree) ... ok
+test_high_spread (test_reference.TestReference.test_high_spread) ... ok
+test_impossible (test_reference.TestReference.test_impossible) ... ok
+test_independent_oracle (test_reference.TestReference.test_independent_oracle) ... ok
+test_information (test_reference.TestReference.test_information) ... ok
+test_initial (test_reference.TestReference.test_initial) ... ok
+test_invalid_experiment (test_reference.TestReference.test_invalid_experiment) ... ok
+test_kernel (test_reference.TestReference.test_kernel) ... ok
+test_known_event (test_reference.TestReference.test_known_event) ... ok
+test_known_value (test_reference.TestReference.test_known_value) ... ok
+test_ledger (test_reference.TestReference.test_ledger) ... ok
+test_no_event (test_reference.TestReference.test_no_event) ... ok
+test_perfect_event_disclosure (test_reference.TestReference.test_perfect_event_disclosure) ... ok
+test_perfect_signal (test_reference.TestReference.test_perfect_signal) ... ok
+test_pool_threshold (test_reference.TestReference.test_pool_threshold) ... ok
+test_quote_zero_profit (test_reference.TestReference.test_quote_zero_profit) ... ok
+test_random_signal (test_reference.TestReference.test_random_signal) ... ok
+test_uninformative_news (test_reference.TestReference.test_uninformative_news) ... ok
+test_validation (test_reference.TestReference.test_validation) ... ok
+test_voi_variance (test_reference.TestReference.test_voi_variance) ... ok
+test_witness (test_reference.TestReference.test_witness) ... ok
+test_zero_budget_and_high_cost (test_reference.TestReference.test_zero_budget_and_high_cost) ... ok
+test_zero_informed (test_reference.TestReference.test_zero_informed) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.134s
+
+OK
+Exact strategy enumeration nodes: 124
+
+LEGACY TESTS
+----------------------------------------------------------------------
+Ran 103 tests in 7.725s
+
+OK
+
+BROWSER
+Chromium actual HTTP via bridge: simulation, theory, playback, focus, batch 2 workers, plan, summary, Pareto, guards, history, archive ZIP, pause/resume, sample, docs, 5 viewports passed.
+
+RESULT AUDIT
+train 7200 unique rows, 60 replays
+validation 1600 unique rows, 60 replays
+holdout 8400 unique rows, 60 replays
+PASS 17200 unique rows; 180 replayed; 12240 summary fields; 224 independent pooled/mean ratio checks; disjoint seeds and environments; hash matches.
+
+BENCHMARK
+T=40 none, 100 sessions, 1.276s, 78.36 sessions/s, process peak RSS 100.4 MiB
+T=40 adaptive, 100 sessions, 2.674s, 37.40 sessions/s, process peak RSS 119.2 MiB
+T=120 adaptive, 30 sessions, 7.107s, 4.22 sessions/s, process peak RSS 145.0 MiB
+Linux-6.18.64-x86_64-with-glibc2.41 3.13.5
+
+STUDY RUN
+train 7200 fixed_event_1
+validation 1600 fixed_event_1
+holdout 8400 pool_event

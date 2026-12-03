@@ -1,0 +1,90 @@
+{
+  "model_hash": "65909e7127a0f2511e2ba3b150120327d8233037bb674c82beb33547c5e9d725",
+  "protocol_sha256": "89a00c680e9be00bf3fc21f34242774eeaa77f2f28fc52a9c9097a898d0d9e98",
+  "candidate": "fixed_event_1",
+  "fixed": "fixed_event_1",
+  "adaptive_candidate": "pool_event",
+  "matched_activation": 0.5325,
+  "policies": [
+    "none",
+    {
+      "name": "fixed_event_1",
+      "config": {
+        "policy": "fixed_event",
+        "tick": 1
+      }
+    },
+    "pool_event",
+    {
+      "name": "random_event_matched",
+      "config": {
+        "policy": "random_event",
+        "activation": 0.5325
+      }
+    }
+  ],
+  "holdout_environments": [
+    {
+      "name": "H2-rare",
+      "config": {
+        "event": 0.14,
+        "mu": 0.52,
+        "qs": [
+          0.57
+        ]
+      }
+    },
+    {
+      "name": "H2-common",
+      "config": {
+        "event": 0.42,
+        "mu": 0.62,
+        "qs": [
+          0.72
+        ],
+        "rho": 0.55
+      }
+    },
+    {
+      "name": "H2-cap",
+      "config": {
+        "event": 0.27,
+        "mu": 0.58,
+        "qs": [
+          0.64
+        ],
+        "cap": 4
+      }
+    }
+  ],
+  "seed": 740400,
+  "seeds": 700,
+  "guards": {
+    "capacity_rate": [
+      "min",
+      0.03
+    ],
+    "liquidity_fulfillment": [
+      "min",
+      0.03
+    ],
+    "path_mse": [
+      "max",
+      0.005
+    ],
+    "surplus_per_turn": [
+      "min",
+      0.02
+    ],
+    "trade_rate": [
+      "min",
+      0.03
+    ],
+    "wrong_herd_rate": [
+      "max",
+      0.005
+    ]
+  },
+  "rule": "training-only overall and adaptive selection; validation descriptive; fresh holdout fixed before execution; alpha split .025/.025 between two families",
+  "created": 1796124731.6351793
+}

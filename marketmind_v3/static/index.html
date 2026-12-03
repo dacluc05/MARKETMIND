@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fb">
+  <title>MarketMind V3.3 — Research &amp; Analytics Edition</title>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Đến nội dung</a>
+  <header class="top">
+    <a href="#market" class="brand" aria-label="MarketMind, mô phỏng">
+      <span class="brandmark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m4 16 5-5 4 3 7-8m-5 0h5v5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span>MarketMind</span><small>3.3</small>
+    </a>
+    <label class="mobile-nav"><span class="sr-only">Điều hướng chính</span><select id="mobile-section">
+      <option value="explore">Tổng quan</option><option value="market">Mô phỏng</option><option value="intervention">So sánh cơ chế</option><option value="experiment">Thực nghiệm</option><option value="results">Kết quả</option><option value="history">Lịch sử</option><option value="docs">Kiểm định và tài liệu</option>
+    </select></label>
+    <div class="top-crumb" aria-hidden="true"><span>Không gian nghiên cứu</span><b> / </b><strong id="top-page">Mô phỏng</strong></div>
+    <label class="mode"><span class="sr-only">Chế độ sử dụng</span><select id="mode"><option value="beginner">Người mới</option><option value="research">Nghiên cứu</option><option value="presentation">Trình bày</option></select></label>
+  </header>
+  <aside id="sidebar" class="sidebar">
+    <nav aria-label="Điều hướng chính" id="nav">
+      <a href="#explore" title="Tổng quan"><span data-icon="overview"></span><span>Tổng quan</span></a>
+      <a href="#market" title="Mô phỏng"><span data-icon="activity"></span><span>Mô phỏng</span></a>
+      <a href="#intervention" title="So sánh cơ chế"><span data-icon="compare"></span><span>So sánh cơ chế</span></a>
+      <a href="#experiment" title="Thực nghiệm"><span data-icon="flask"></span><span>Thực nghiệm</span></a>
+      <a href="#results" title="Kết quả"><span data-icon="chart"></span><span>Kết quả</span></a>
+      <a href="#history" title="Lịch sử"><span data-icon="journal"></span><span>Lịch sử</span></a>
+      <div class="nav-tools">
+        <a href="#docs" title="Kiểm định và tài liệu"><span data-icon="book"></span><span>Kiểm định và tài liệu</span></a>
+        <button id="sidebar-toggle" type="button" title="Thu gọn điều hướng" aria-label="Thu gọn điều hướng" aria-expanded="true"><span data-icon="sidebar"></span><span>Thu gọn</span></button>
+      </div>
+    </nav>
+  </aside>
+  <main id="main" tabindex="-1">
+    <p id="notice" class="notice" role="status" hidden></p>
+    <section id="market" class="page" hidden>
+      <div class="page-head"><div><h1>Mô phỏng thị trường</h1><p>Quan sát quyết định, lệnh và phản ứng của thị trường theo từng lượt.</p></div><button id="focus-market" type="button" class="quiet" title="Chế độ tập trung"><span data-icon="focus"></span><span>Tập trung</span></button></div>
+      <div id="market-controls"></div><div id="live-workspace"></div><div id="session-longitudinal"></div>
+    </section>
+    <section id="explore" class="page" hidden>
+      <div class="page-head"><div><h1>Tổng quan</h1><p>Khám phá bầy đàn, thông tin và kiểm chứng trong thị trường mô phỏng.</p></div><a class="button primary" href="#market">Mở mô phỏng <span data-icon="arrow-right"></span></a></div>
+      <div id="intro" class="intro panel">
+        <div class="section-title"><div><span id="intro-index" class="caption"></span><h2 id="intro-title">Biến cố có thể xảy ra</h2><p id="intro-copy"></p></div>
+        <div class="intro-controls"><div id="intro-dots" class="dots" aria-label="Chọn bước"></div><div class="actions"><button id="intro-prev" type="button" aria-label="Bước trước">←</button><button id="intro-next" type="button">Tiếp theo →</button></div></div></div>
+        <div id="intro-visual"></div>
+      </div>
+      <div class="overview-lower"><section class="panel overview-preview"><div class="section-title"><h2>Phiên minh họa</h2><span id="preview-label" class="caption">Đang lấy phiên…</span></div><div id="preview" class="preview" aria-label="Minh họa phiên thị trường"></div></section>
+      <div class="overview-links"><a href="#herd"><span><strong>Giải mã bầy đàn</strong><small>Hai tín hiệu ở cùng một lượt</small></span><span data-icon="arrow-right"></span></a>
+      <a href="#intervention"><span><strong>So sánh cơ chế</strong><small>Đối chứng và can thiệp cùng seed</small></span><span data-icon="arrow-right"></span></a>
+      <a href="#results"><span><strong>Đọc kết quả nghiên cứu</strong><small>So sánh, đánh đổi và mức kiểm chứng</small></span><span data-icon="arrow-right"></span></a></div></div>
+    </section>
+    <section id="intervention" class="page" hidden>
+      <div class="page-head"><div><h1>So sánh cơ chế</h1><p>Đối chứng và can thiệp cùng môi trường, seed và dòng thời gian.</p></div></div>
+      <div id="intervention-controls"></div><div id="dual-workspace"></div>
+    </section>
+    <section id="experiment" class="page" hidden>
+      <div class="page-head"><div><h1>Thực nghiệm</h1><p>Thiết lập lưới tham số, chọn số seed và kiểm tra quy mô trước khi chạy.</p></div></div>
+      <details id="research-presets" class="panel research-state-table"></details><div id="experiment-workspace"></div>
+    </section>
+    <section id="results" class="page" hidden>
+      <div class="page-head"><div><h1>Kết quả nghiên cứu</h1><p>So sánh cơ chế, khám phá vùng tham số và đọc mức kiểm chứng.</p></div><div class="actions"><button id="load-study" type="button">Nghiên cứu mẫu</button><label class="button">Nhập kết quả<input id="import-report" class="sr-only" type="file" accept=".json,.zip,application/json,application/zip"></label></div></div>
+      <div id="results-workspace"></div>
+    </section>
+    <section id="history" class="page" hidden>
+      <div class="page-head"><div><h1>Lịch sử chạy</h1></div><button id="refresh-history" type="button">Làm mới</button></div>
+      <section class="panel history-panel" aria-labelledby="saved-simulations-title"><h2 id="saved-simulations-title">Phiên mô phỏng và so sánh</h2><div id="saved-simulations" aria-live="polite"></div></section>
+      <div id="saved-simulations-selection" class="research-selection"></div>
+      <section class="panel history-panel" aria-labelledby="saved-experiments-title"><h2 id="saved-experiments-title">Thực nghiệm</h2><div id="saved-experiments" aria-live="polite"></div></section>
+      <div id="saved-experiments-selection" class="research-selection"></div>
+    </section>
+    <section id="docs" class="page" hidden>
+      <div class="page-head"><div><h1>Kiểm định và tài liệu</h1><p>Giả định, phương pháp, quy trình tái lập và giới hạn của mô hình.</p></div><a href="/classic" class="button">Giao diện V3.0</a></div>
+      <div id="docs-workspace"></div>
+    </section>
+    <section id="presentation" class="page presentation" hidden>
+      <div class="present-head"><div><p id="scene-index" class="caption"></p><h1 id="scene-title"></h1><p id="scene-copy"></p></div><div class="actions"><button id="scene-full" type="button" title="Toàn màn hình"><span data-icon="focus"></span><span class="sr-only">Toàn màn hình</span></button><button id="scene-exit" type="button">Thoát</button></div></div>
+      <div id="scene-main"></div>
+      <div class="present-foot"><button id="scene-prev" type="button">← Cảnh trước</button><span>← / → chuyển cảnh · Space phát hoặc dừng</span><button id="scene-next" type="button">Cảnh tiếp →</button></div>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "base": {"T": 120, "tick": 6, "budget": 1, "cost": ".01", "sensor_q": ".8"},
+  "environments": ["uncertain", "rare_event"],
+  "policies": ["none", "fixed_event", "fixed_sign", "pool_event", "adaptive", "pool_voi", "pool_adaptive_voi"],
+  "seed": 100000,
+  "seeds": 100,
+  "workers": 2
+}

@@ -1,0 +1,6 @@
+results/exact_study.csv: OK
+results/fixed_grid.csv: OK
+results/matched_budget.csv: OK
+results/stress.csv: OK
+results/witness.csv: OK
+results/witness_news.csv: OK

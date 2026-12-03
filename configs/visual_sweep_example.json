@@ -1,0 +1,35 @@
+{
+  "base": {
+    "T": 20
+  },
+  "environments": [
+    "uncertain"
+  ],
+  "policies": [
+    "none",
+    "fixed_event",
+    "pool_voi"
+  ],
+  "sweep": {
+    "event": [
+      0.08,
+      0.2,
+      0.4
+    ],
+    "qs": [
+      [
+        0.55
+      ],
+      [
+        0.65
+      ],
+      [
+        0.75
+      ]
+    ]
+  },
+  "seed": 10000,
+  "seeds": 32,
+  "workers": 2,
+  "phase": "exploration"
+}

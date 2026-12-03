@@ -1,0 +1,5122 @@
+{
+  "lock": {
+    "model_hash": "0bb6907776d6c4c2bcd04abde8b0c0cb1320f899c707dfbc9d54354dd62dfc06",
+    "protocol_sha256": "f60521496b5a2243679892293ffdaac29a7bf54040401165119d5de6b33f517f",
+    "candidate": "fixed_event_1",
+    "fixed": "fixed_event_1",
+    "matched_activation": 0.528125,
+    "policies": [
+      "none",
+      {
+        "name": "fixed_event_1",
+        "config": {
+          "policy": "fixed_event",
+          "tick": 1
+        }
+      },
+      {
+        "name": "random_event_matched",
+        "config": {
+          "policy": "random_event",
+          "activation": 0.528125
+        }
+      }
+    ],
+    "holdout_environments": [
+      {
+        "name": "H-rare",
+        "config": {
+          "event": 0.12,
+          "mu": 0.55,
+          "qs": [
+            0.58
+          ]
+        }
+      },
+      {
+        "name": "H-common",
+        "config": {
+          "event": 0.4,
+          "mu": 0.65,
+          "qs": [
+            0.7
+          ],
+          "rho": 0.5
+        }
+      },
+      {
+        "name": "H-cap",
+        "config": {
+          "event": 0.25,
+          "mu": 0.6,
+          "qs": [
+            0.65
+          ],
+          "cap": 4
+        }
+      }
+    ],
+    "seed": 630360,
+    "seeds": 500,
+    "guards": {
+      "capacity_rate": [
+        "min",
+        0.03
+      ],
+      "liquidity_fulfillment": [
+        "min",
+        0.03
+      ],
+      "path_mse": [
+        "max",
+        0.005
+      ],
+      "surplus_per_turn": [
+        "min",
+        0.02
+      ],
+      "trade_rate": [
+        "min",
+        0.03
+      ],
+      "wrong_herd_rate": [
+        "max",
+        0.005
+      ]
+    },
+    "rule": "training selection; validation descriptive, no retuning; holdout fixed before execution",
+    "created": 1796124423.4026406
+  },
+  "confirmation": {
+    "status": "inconclusive",
+    "selected": "fixed_event_1",
+    "fixed": "fixed_event_1",
+    "alpha": 0.002380952380952381,
+    "comparisons": [
+      {
+        "environment": "H-cap",
+        "comparator": "none",
+        "metrics": {
+          "trade_rate": {
+            "n": 500,
+            "mean": 0.00775,
+            "sd": 0.06750325746529379,
+            "se": 0.003018837447901341,
+            "median": 0.0,
+            "q05": -0.04374999999999995,
+            "q95": 0.12708333333333144,
+            "delta": 0.00775,
+            "lower": -0.14768815118917766,
+            "upper": 0.16318815118917768,
+            "method": "paired Hoeffding one-sided"
+          },
+          "liquidity_fulfillment": {
+            "delta": 0.0016546622542339886,
+            "lower": -0.21714711263252703,
+            "upper": 0.22081877995654955,
+            "n": 500,
+            "denominator": 0.8561666666666666,
+            "denominator_lower": 0.7716748504952438,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          },
+          "capacity_rate": {
+            "n": 500,
+            "mean": 0.01,
+            "sd": 0.08574499640689033,
+            "se": 0.0038346328139256397,
+            "median": 0.0,
+            "q05": -0.041666666666666685,
+            "q95": 0.16666666666666663,
+            "delta": 0.01,
+            "lower": -0.14543815118917766,
+            "upper": 0.16543815118917768,
+            "method": "paired Hoeffding one-sided"
+          },
+          "path_mse": {
+            "n": 500,
+            "mean": -0.014594884979464364,
+            "sd": 0.1496565048580503,
+            "se": 0.006692842362752559,
+            "median": -0.0012854032833420383,
+            "q05": -0.2526415329638422,
+            "q95": 0.1346795992395722,
+            "delta": -0.014594884979464364,
+            "lower": -0.636347489736175,
+            "upper": 0.6071577197772463,
+            "method": "paired Hoeffding one-sided"
+          },
+          "wrong_herd_rate": {
+            "n": 500,
+            "mean": 0.0003333333333333334,
+            "sd": 0.015602285315253069,
+            "se": 0.0006977554113850519,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.0003333333333333334,
+            "lower": -0.15510481785584435,
+            "upper": 0.155771484522511,
+            "method": "paired Hoeffding one-sided"
+          },
+          "surplus_per_turn": {
+            "n": 500,
+            "mean": 0.057666666666666984,
+            "sd": 0.788929236061358,
+            "se": 0.0352819880254035,
+            "median": -0.0004166666666662877,
+            "q05": -0.00041666666666806407,
+            "q95": 1.7079166666666659,
+            "delta": 0.057666666666666984,
+            "lower": -6.3153622979859465,
+            "upper": 6.4306956313192805,
+            "method": "paired Hoeffding one-sided"
+          },
+          "pool_given_informed": {
+            "delta": -0.03244495944380069,
+            "lower": -1,
+            "upper": 1,
+            "n": 500,
+            "denominator": 0.14383333333333334,
+            "denominator_lower": 0.059341517161910426,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          }
+        },
+        "guards": [
+          {
+            "metric": "capacity_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.01,
+            "upper_deterioration": 0.14543815118917766,
+            "passed": false
+          },
+          {
+            "metric": "liquidity_fulfillment",
+            "margin": 0.03,
+            "delta_deterioration": -0.0016546622542339886,
+            "upper_deterioration": 0.21714711263252703,
+            "passed": false
+          },
+          {
+            "metric": "path_mse",
+            "margin": 0.005,
+            "delta_deterioration": -0.014594884979464364,
+            "upper_deterioration": 0.6071577197772463,
+            "passed": false
+          },
+          {
+            "metric": "surplus_per_turn",
+            "margin": 0.02,
+            "delta_deterioration": -0.057666666666666984,
+            "upper_deterioration": 6.3153622979859465,
+            "passed": false
+          },
+          {
+            "metric": "trade_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.00775,
+            "upper_deterioration": 0.14768815118917766,
+            "passed": false
+          },
+          {
+            "metric": "wrong_herd_rate",
+            "margin": 0.005,
+            "delta_deterioration": 0.0003333333333333334,
+            "upper_deterioration": 0.155771484522511,
+            "passed": false
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "environment": "H-common",
+        "comparator": "none",
+        "metrics": {
+          "trade_rate": {
+            "n": 500,
+            "mean": 0.006999999999999994,
+            "sd": 0.017684359877577414,
+            "se": 0.0007908686164966591,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.04166666666666663,
+            "delta": 0.006999999999999994,
+            "lower": -0.14843815118917766,
+            "upper": 0.16243815118917768,
+            "method": "paired Hoeffding one-sided"
+          },
+          "liquidity_fulfillment": {
+            "delta": 0.0,
+            "lower": -0.25907475986113065,
+            "upper": 0.25907475986113065,
+            "n": 500,
+            "denominator": 0.73675,
+            "denominator_lower": 0.6522581838285771,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          },
+          "capacity_rate": {
+            "n": 500,
+            "mean": 0.0,
+            "sd": 0.0,
+            "se": 0.0,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.0,
+            "lower": -0.15543815118917767,
+            "upper": 0.15543815118917767,
+            "method": "paired Hoeffding one-sided"
+          },
+          "path_mse": {
+            "n": 500,
+            "mean": 0.001241757356258415,
+            "sd": 0.09071392794406556,
+            "se": 0.004056850187778967,
+            "median": -0.002380302272463564,
+            "q05": -0.1279536316150367,
+            "q95": 0.202385674935527,
+            "delta": 0.001241757356258415,
+            "lower": -0.6205108474004523,
+            "upper": 0.6229943621129691,
+            "method": "paired Hoeffding one-sided"
+          },
+          "wrong_herd_rate": {
+            "n": 500,
+            "mean": 0.00016666666666666663,
+            "sd": 0.021266538091469025,
+            "se": 0.0009510684963722675,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.00016666666666666663,
+            "lower": -0.155271484522511,
+            "upper": 0.15560481785584435,
+            "method": "paired Hoeffding one-sided"
+          },
+          "surplus_per_turn": {
+            "n": 500,
+            "mean": -0.00041666666666639076,
+            "sd": 4.1562761011656e-16,
+            "se": 1.8587431790928148e-17,
+            "median": -0.0004166666666662877,
+            "q05": -0.00041666666666806407,
+            "q95": -0.0004166666666662877,
+            "delta": -0.00041666666666639076,
+            "lower": -6.37344563131928,
+            "upper": 6.372612297985947,
+            "method": "paired Hoeffding one-sided"
+          },
+          "pool_given_informed": {
+            "delta": -0.002215891104779994,
+            "lower": -0.9485829518092891,
+            "upper": 0.9420564440898694,
+            "n": 500,
+            "denominator": 0.26325,
+            "denominator_lower": 0.17875818382857706,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          }
+        },
+        "guards": [
+          {
+            "metric": "capacity_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.0,
+            "upper_deterioration": 0.15543815118917767,
+            "passed": false
+          },
+          {
+            "metric": "liquidity_fulfillment",
+            "margin": 0.03,
+            "delta_deterioration": -0.0,
+            "upper_deterioration": 0.25907475986113065,
+            "passed": false
+          },
+          {
+            "metric": "path_mse",
+            "margin": 0.005,
+            "delta_deterioration": 0.001241757356258415,
+            "upper_deterioration": 0.6229943621129691,
+            "passed": false
+          },
+          {
+            "metric": "surplus_per_turn",
+            "margin": 0.02,
+            "delta_deterioration": 0.00041666666666639076,
+            "upper_deterioration": 6.37344563131928,
+            "passed": false
+          },
+          {
+            "metric": "trade_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.006999999999999994,
+            "upper_deterioration": 0.14843815118917766,
+            "passed": false
+          },
+          {
+            "metric": "wrong_herd_rate",
+            "margin": 0.005,
+            "delta_deterioration": 0.00016666666666666663,
+            "upper_deterioration": 0.15560481785584435,
+            "passed": false
+          }
+        ],
+        "eligible": true
+      },
+      {
+        "environment": "H-rare",
+        "comparator": "none",
+        "metrics": {
+          "trade_rate": {
+            "n": 500,
+            "mean": 0.0004999999999999996,
+            "sd": 0.009124134643862499,
+            "se": 0.0004080437059907476,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.0004999999999999996,
+            "lower": -0.15493815118917767,
+            "upper": 0.15593815118917767,
+            "method": "paired Hoeffding one-sided"
+          },
+          "liquidity_fulfillment": {
+            "delta": 0.0,
+            "lower": -0.19779400737096672,
+            "upper": 0.19779400737096672,
+            "n": 500,
+            "denominator": 0.9388333333333334,
+            "denominator_lower": 0.8543415171619105,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          },
+          "capacity_rate": {
+            "n": 500,
+            "mean": 0.0,
+            "sd": 0.0,
+            "se": 0.0,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.0,
+            "lower": -0.15543815118917767,
+            "upper": 0.15543815118917767,
+            "method": "paired Hoeffding one-sided"
+          },
+          "path_mse": {
+            "n": 500,
+            "mean": -0.0028871115320893664,
+            "sd": 0.06809167193137623,
+            "se": 0.003045152142803433,
+            "median": -7.526844256768055e-05,
+            "q05": -0.03854104668068493,
+            "q95": 0.014429293330998426,
+            "delta": -0.0028871115320893664,
+            "lower": -0.6246397162888,
+            "upper": 0.6188654932246214,
+            "method": "paired Hoeffding one-sided"
+          },
+          "wrong_herd_rate": {
+            "n": 500,
+            "mean": 0.0019166666666666668,
+            "sd": 0.02740987438019714,
+            "se": 0.0012258068473770143,
+            "median": 0.0,
+            "q05": 0.0,
+            "q95": 0.0,
+            "delta": 0.0019166666666666668,
+            "lower": -0.153521484522511,
+            "upper": 0.15735481785584435,
+            "method": "paired Hoeffding one-sided"
+          },
+          "surplus_per_turn": {
+            "n": 500,
+            "mean": -0.0004166666666662984,
+            "sd": 1.3731998876194104e-16,
+            "se": 6.141136590824147e-18,
+            "median": -0.0004166666666662877,
+            "q05": -0.0004166666666662877,
+            "q95": -0.0004166666666662877,
+            "delta": -0.0004166666666662984,
+            "lower": -6.37344563131928,
+            "upper": 6.372612297985947,
+            "method": "paired Hoeffding one-sided"
+          },
+          "pool_given_informed": {
+            "delta": -0.047683923705722074,
+            "lower": null,
+            "upper": null,
+            "n": 500,
+            "denominator": 0.06116666666666666,
+            "denominator_lower": 0,
+            "method": "paired ratio Hoeffding rectangle (3 one-sided components per bound; conservative)"
+          }
+        },
+        "guards": [
+          {
+            "metric": "capacity_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.0,
+            "upper_deterioration": 0.15543815118917767,
+            "passed": false
+          },
+          {
+            "metric": "liquidity_fulfillment",
+            "margin": 0.03,
+            "delta_deterioration": -0.0,
+            "upper_deterioration": 0.19779400737096672,
+            "passed": false
+          },
+          {
+            "metric": "path_mse",
+            "margin": 0.005,
+            "delta_deterioration": -0.0028871115320893664,
+            "upper_deterioration": 0.6188654932246214,
+            "passed": false
+          },
+          {
+            "metric": "surplus_per_turn",
+            "margin": 0.02,
+            "delta_deterioration": 0.0004166666666662984,
+            "upper_deterioration": 6.37344563131928,
+            "passed": false
+          },
+          {
+            "metric": "trade_rate",
+            "margin": 0.03,
+            "delta_deterioration": -0.0004999999999999996,
+            "upper_deterioration": 0.15493815118917767,
+            "passed": false
+          },
+          {
+            "metric": "wrong_herd_rate",
+            "margin": 0.005,
+            "delta_deterioration": 0.0019166666666666668,
+            "upper_deterioration": 0.15735481785584435,
+            "passed": false
+          }
+        ],
+        "eligible": true
+      }
+    ],
+    "tests": [
+      {
+        "comparator": "none",
+        "mean_pool_delta": -0.027448258084767585,
+        "upper_mean_pool_delta": null,
+        "pass_superiority": false,
+        "pass_guards": false
+      }
+    ],
+    "method": "Bonferroni one-sided Hoeffding; pooled paired ratio bounds; equal weights on eligible environments"
+  },
+  "total_sessions": 11460,
+  "total_turns": 275040,
+  "training_ranking": [
+    {
+      "policy": "fixed_event_1",
+      "mean_pool_delta": -0.08118081180811808,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.003435571964563364,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "pool_event",
+      "mean_pool_delta": -0.07933579335793357,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.001700487700762371,
+      "worst_cost_per_turn": 0.00039843750000000003,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "pool_voi",
+      "mean_pool_delta": -0.07933579335793357,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.0017448148408980805,
+      "worst_cost_per_turn": 0.00039843750000000003,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "fixed_event_6",
+      "mean_pool_delta": -0.06549815498154982,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.002526903707680884,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "random_event",
+      "mean_pool_delta": -0.042435424354243544,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.003299150487485373,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "fixed_event_12",
+      "mean_pool_delta": -0.017527675276752766,
+      "worst_pool_delta": 0.007380073800738009,
+      "worst_mse_delta": 0.0010485397599037647,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": false
+    },
+    {
+      "policy": "none",
+      "mean_pool_delta": 0.0,
+      "worst_pool_delta": 0.0,
+      "worst_mse_delta": 0.0,
+      "worst_cost_per_turn": 0.0,
+      "feasible": true,
+      "confirmed": false,
+      "violations": [],
+      "pareto": true
+    },
+    {
+      "policy": "fixed_sign_6",
+      "mean_pool_delta": 0.27490774907749077,
+      "worst_pool_delta": 0.6199261992619925,
+      "worst_mse_delta": -0.012176938768708066,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": false,
+      "confirmed": false,
+      "violations": [
+        "capacity: surplus_per_turn"
+      ],
+      "pareto": true
+    },
+    {
+      "policy": "adaptive",
+      "mean_pool_delta": 0.30996309963099633,
+      "worst_pool_delta": 0.6309963099630996,
+      "worst_mse_delta": -0.04367002068279513,
+      "worst_cost_per_turn": 0.00041666666666666664,
+      "feasible": false,
+      "confirmed": false,
+      "violations": [
+        "capacity: surplus_per_turn"
+      ],
+      "pareto": true
+    }
+  ],
+  "validation_summaries": [
+    {
+      "environment": "V-mix",
+      "policy": "fixed_event_1",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.91375,
+        "liquidity_fulfillment": 0.9353013530135301,
+        "capacity_rate": 0.8589583333333333,
+        "pool_given_informed": 0.05170068027210884,
+        "hold_pool_given_informed": 0.07755102040816327,
+        "herd_rate": 0.0025,
+        "herd_given_informed": 0.0163265306122449,
+        "wrong_herd_rate": 0.000625,
+        "wrong_trade_rate": 0.114375,
+        "wrong_herd_given_informed": 0.004081632653061225,
+        "wrong_trade_given_trade": 0.12517099863201095,
+        "wrong_informed_given_trade": 0.4212328767123288,
+        "path_mse": 0.2722632256506775,
+        "expected_path_risk": 0.2662170810565986,
+        "terminal_mse": 0.2672605218888083,
+        "price_mae": 5.93255673544083,
+        "brier": 0.3101085415864694,
+        "log_loss": 0.7942665000992413,
+        "I_V_A": 0.011548783316580697,
+        "I_E_A": 0.010392659040744498,
+        "I_direction_weighted": 0.0011561242758365536,
+        "private_value_info_loss": 0.0017367272711613037,
+        "cost": 0.01,
+        "surplus_per_turn": 32.475,
+        "score": 119.2681741561626,
+        "dealer_gross": 1.8832838439210078,
+        "two_sided_spread": 0.9241235302856736,
+        "inventory_util": 0.4505833333333333
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.91375,
+          "sd": 0.1154209335604433,
+          "se": 0.008161492481147142,
+          "median": 0.9583333333333334,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 0.9241132062382063,
+          "sd": 0.11342539846537117,
+          "se": 0.008020386841365017,
+          "median": 1.0,
+          "q05": 0.6666666666666666,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 0.8589583333333333,
+          "sd": 0.15821744304128962,
+          "se": 0.011187662687649223,
+          "median": 0.9166666666666666,
+          "q05": 0.5,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 58,
+          "mean": 0.05954407182855458,
+          "sd": 0.11777872656128563,
+          "se": 0.015465104451523073,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3115384615384615
+        },
+        "hold_pool_given_informed": {
+          "n": 58,
+          "mean": 0.07748699069692985,
+          "sd": 0.09534933110492261,
+          "se": 0.012519980542947975,
+          "median": 0.06066176470588235,
+          "q05": 0.0,
+          "q95": 0.2857142857142857
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.0025,
+          "sd": 0.01296927606768048,
+          "se": 0.0009170663054537268,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_given_informed": {
+          "n": 58,
+          "mean": 0.019196033851206266,
+          "sd": 0.05345540330551883,
+          "se": 0.0070190383251254995,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.13476190476190475
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.000625,
+          "sd": 0.006574822754190632,
+          "se": 0.0004649101754587809,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.114375,
+          "sd": 0.19032271789944585,
+          "se": 0.013457848444055247,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5416666666666666
+        },
+        "wrong_herd_given_informed": {
+          "n": 58,
+          "mean": 0.0041871921182266006,
+          "sd": 0.02270762826880826,
+          "se": 0.0029816576666818096,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.13646720811270213,
+          "sd": 0.22119973138383994,
+          "se": 0.0156411830058156,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5913636363636362
+        },
+        "wrong_informed_given_trade": {
+          "n": 58,
+          "mean": 0.4002878826154688,
+          "sd": 0.22353419051110746,
+          "se": 0.02935147717819916,
+          "median": 0.4,
+          "q05": 0.09444444444444446,
+          "q95": 0.7724999999999997
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.2722632256506775,
+          "sd": 0.4617695362628857,
+          "se": 0.032652037043685384,
+          "median": 0.0009470289688359571,
+          "q05": 6.867053144183252e-05,
+          "q95": 1.205414866764633
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.2662170810565986,
+          "sd": 0.25545621655634726,
+          "se": 0.018063482302325233,
+          "median": 0.08733146441082465,
+          "q05": 0.027994726280591145,
+          "q95": 0.6537541200333896
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.2672605218888083,
+          "sd": 0.5170071029850906,
+          "se": 0.03655792284423692,
+          "median": 7.497834598691155e-05,
+          "q05": 3.3349054768030104e-10,
+          "q95": 1.4214920124814396
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 5.93255673544083,
+          "sd": 8.48691210940963,
+          "se": 0.6001153103897775,
+          "median": 0.4675253431471535,
+          "q05": 0.11009895191257021,
+          "q95": 21.90599611201513
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.3101085415864694,
+          "sd": 0.4171362921457297,
+          "se": 0.029495990085525826,
+          "median": 0.02088544177827337,
+          "q05": 0.0035121471609625326,
+          "q95": 1.028528769377561
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.7942665000992413,
+          "sd": 1.0142413252748268,
+          "se": 0.07171769188614609,
+          "median": 0.156184367861761,
+          "q05": 0.042502630081638654,
+          "q95": 2.3027121834325723
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.011548783316580697,
+          "sd": 0.010778832772561992,
+          "se": 0.000762178574675438,
+          "median": 0.007952547332747209,
+          "q05": 0.0015555241617306891,
+          "q95": 0.03523666806649933
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.010392659040744498,
+          "sd": 0.010467392037715814,
+          "se": 0.0007401563891206925,
+          "median": 0.005915658509583038,
+          "q05": 0.00036067844555206873,
+          "q95": 0.03280252695043362
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.0011561242758365536,
+          "sd": 0.0012036052005968982,
+          "se": 8.510773992134615e-05,
+          "median": 0.00036022836947811746,
+          "q05": 9.70032488658642e-05,
+          "q95": 0.003018422017153835
+        },
+        "private_value_info_loss": {
+          "n": 58,
+          "mean": 0.0018250711035533505,
+          "sd": 0.0025407881516189505,
+          "se": 0.0003336218288413323,
+          "median": 0.0008244388876318476,
+          "q05": 0.0,
+          "q95": 0.0070988459140306995
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.01,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.01,
+          "q05": 0.01,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 32.475,
+          "sd": 10.774532139181634,
+          "se": 0.7618744739727731,
+          "median": 37.58291666666667,
+          "q05": 11.957916666666666,
+          "q95": 40.999583333333334
+        },
+        "score": {
+          "n": 200,
+          "mean": 119.2681741561626,
+          "sd": 139.38538367682747,
+          "se": 9.856034999617341,
+          "median": 82.07475994801177,
+          "q05": 0.026480927546039805,
+          "q95": 389.2376317333284
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": 1.8832838439210078,
+          "sd": 40.685838381305466,
+          "se": 2.8769232217681,
+          "median": 2.2151830799361942,
+          "q05": -76.03329713314665,
+          "q95": 94.84185900470655
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 1.0063620986342074,
+          "sd": 0.9271591435993223,
+          "se": 0.06556005176781927,
+          "median": 0.3483962835134182,
+          "q05": 0.1676894539339492,
+          "q95": 2.4696194486464997
+        },
+        "inventory_util": {
+          "n": 200,
+          "mean": 0.4505833333333333,
+          "sd": 0.18172837533223413,
+          "se": 0.012850136653143685,
+          "median": 0.4458333333333333,
+          "q05": 0.16666666666666666,
+          "q95": 0.750833333333333
+        }
+      },
+      "counts": {
+        "informed": 735,
+        "pool": 38,
+        "herd": 12,
+        "wrong_herd": 3,
+        "trades": 4386,
+        "demand": 4065,
+        "fulfilled": 3802,
+        "interventions": 200,
+        "T": 4800
+      }
+    },
+    {
+      "environment": "V-mix",
+      "policy": "none",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.9029166666666667,
+        "liquidity_fulfillment": 0.9313653136531366,
+        "capacity_rate": 0.846875,
+        "pool_given_informed": 0.145578231292517,
+        "hold_pool_given_informed": 0.15374149659863945,
+        "herd_rate": 0.007291666666666666,
+        "herd_given_informed": 0.047619047619047616,
+        "wrong_herd_rate": 0.001875,
+        "wrong_trade_rate": 0.10708333333333334,
+        "wrong_herd_given_informed": 0.012244897959183673,
+        "wrong_trade_given_trade": 0.11859713890170744,
+        "wrong_informed_given_trade": 0.395985401459854,
+        "path_mse": 0.27722859766332747,
+        "expected_path_risk": 0.2552145269957716,
+        "terminal_mse": 0.272313628953831,
+        "price_mae": 6.135912929048771,
+        "brier": 0.3654691127267096,
+        "log_loss": 0.9286336969729606,
+        "I_V_A": 0.021716325674730766,
+        "I_E_A": 0.020694449883323977,
+        "I_direction_weighted": 0.0010218757914066336,
+        "private_value_info_loss": 0.0045251141950380675,
+        "cost": 0.0,
+        "surplus_per_turn": 32.33875,
+        "score": 123.7298634391986,
+        "dealer_gross": -0.19199901969672653,
+        "two_sided_spread": 0.9346906347890636,
+        "inventory_util": 0.4587916666666667
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.9029166666666667,
+          "sd": 0.13030413142593242,
+          "se": 0.009213893494789993,
+          "median": 0.9583333333333334,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 0.9171381327006327,
+          "sd": 0.12223206332696164,
+          "se": 0.008643112085691807,
+          "median": 1.0,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 0.846875,
+          "sd": 0.17120789207500353,
+          "se": 0.012106226147888956,
+          "median": 0.9166666666666666,
+          "q05": 0.49791666666666673,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 58,
+          "mean": 0.16163950006495645,
+          "sd": 0.18763475720078684,
+          "se": 0.02463765064853546,
+          "median": 0.08333333333333333,
+          "q05": 0.0,
+          "q95": 0.5187499999999998
+        },
+        "hold_pool_given_informed": {
+          "n": 58,
+          "mean": 0.14976046885276095,
+          "sd": 0.13706304271902367,
+          "se": 0.017997259216334764,
+          "median": 0.14358974358974358,
+          "q05": 0.0,
+          "q95": 0.38461538461538464
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.007291666666666666,
+          "sd": 0.02656252565933007,
+          "se": 0.001878254201915396,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.04374999999999929
+        },
+        "herd_given_informed": {
+          "n": 58,
+          "mean": 0.05470850988092368,
+          "sd": 0.0987788478452481,
+          "se": 0.01297029815255282,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.2779720279720279
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.001875,
+          "sd": 0.011284030977841105,
+          "se": 0.0007979014823550515,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.10708333333333334,
+          "sd": 0.17993219068303973,
+          "se": 0.01272312721857283,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5
+        },
+        "wrong_herd_given_informed": {
+          "n": 58,
+          "mean": 0.011876342048755841,
+          "sd": 0.03649208974055181,
+          "se": 0.004791646131428737,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.10642857142857137
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.1339140414940573,
+          "sd": 0.218480736560081,
+          "se": 0.015448921038026493,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6
+        },
+        "wrong_informed_given_trade": {
+          "n": 58,
+          "mean": 0.36446125713367095,
+          "sd": 0.26531230055573174,
+          "se": 0.03483721177977972,
+          "median": 0.3318181818181818,
+          "q05": 0.0,
+          "q95": 0.7724999999999997
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.27722859766332747,
+          "sd": 0.4592387415771589,
+          "se": 0.032473082835278555,
+          "median": 0.003704730759459112,
+          "q05": 0.0006885101420710173,
+          "q95": 1.15242592690974
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.2552145269957716,
+          "sd": 0.16690576808483792,
+          "se": 0.011802020043193813,
+          "median": 0.20399524136992647,
+          "q05": 0.08132052118191216,
+          "q95": 0.5930776514505034
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.272313628953831,
+          "sd": 0.5070269935399164,
+          "se": 0.03585222253767027,
+          "median": 0.0003389439120328115,
+          "q05": 5.333680775063905e-09,
+          "q95": 1.3501199540744668
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 6.135912929048771,
+          "sd": 8.471602244556394,
+          "se": 0.5990327394641003,
+          "median": 0.9565862466639571,
+          "q05": 0.3453388852235624,
+          "q95": 21.427471529118392
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.3654691127267096,
+          "sd": 0.47366833465723324,
+          "se": 0.03349340914694686,
+          "median": 0.09012779988073394,
+          "q05": 0.03210567133770969,
+          "q95": 1.347187334016384
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.9286336969729606,
+          "sd": 1.06091318647932,
+          "se": 0.07501789084097554,
+          "median": 0.36616499724334595,
+          "q05": 0.14529516359801042,
+          "q95": 3.0559265494382486
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.021716325674730766,
+          "sd": 0.01092925893948716,
+          "se": 0.0007728153109455066,
+          "median": 0.020610444920593857,
+          "q05": 0.006832363295686123,
+          "q95": 0.0407575545099044
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.020694449883323977,
+          "sd": 0.01106212579357702,
+          "se": 0.0007822104162976929,
+          "median": 0.019311108413919444,
+          "q05": 0.005574496461739925,
+          "q95": 0.04012643121358807
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.0010218757914066336,
+          "sd": 0.0005816098384367353,
+          "se": 4.112602607634278e-05,
+          "median": 0.0009025712573444636,
+          "q05": 0.0004256735478690075,
+          "q95": 0.002202491876037333
+        },
+        "private_value_info_loss": {
+          "n": 58,
+          "mean": 0.0047177515256201785,
+          "sd": 0.004384341138770626,
+          "se": 0.0005756921953721047,
+          "median": 0.003978578180249038,
+          "q05": 0.0,
+          "q95": 0.012733405391526531
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 32.33875,
+          "sd": 10.98417272059878,
+          "se": 0.7766983016459685,
+          "median": 37.583333333333336,
+          "q05": 11.958333333333334,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 200,
+          "mean": 123.7298634391986,
+          "sd": 143.29660157462237,
+          "se": 10.132599869440238,
+          "median": 82.58721964956656,
+          "q05": 0.16524243409704417,
+          "q95": 380.98661042812654
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": -0.19199901969672653,
+          "sd": 42.51080699953999,
+          "se": 3.0059679903087275,
+          "median": 5.993896523951673,
+          "q05": -87.98524863974504,
+          "q95": 87.01687533178442
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 1.0010412140262808,
+          "sd": 0.4325864500465546,
+          "se": 0.030588481227733444,
+          "median": 0.8664407547458026,
+          "q05": 0.5004420363205238,
+          "q95": 2.031830651673029
+        },
+        "inventory_util": {
+          "n": 200,
+          "mean": 0.4587916666666667,
+          "sd": 0.18740751953430554,
+          "se": 0.01325171279080578,
+          "median": 0.45,
+          "q05": 0.16666666666666666,
+          "q95": 0.7754166666666665
+        }
+      },
+      "counts": {
+        "informed": 735,
+        "pool": 107,
+        "herd": 35,
+        "wrong_herd": 9,
+        "trades": 4334,
+        "demand": 4065,
+        "fulfilled": 3786,
+        "interventions": 0,
+        "T": 4800
+      }
+    },
+    {
+      "environment": "V-mix",
+      "policy": "random_event_matched",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.9047916666666667,
+        "liquidity_fulfillment": 0.9316113161131612,
+        "capacity_rate": 0.849375,
+        "pool_given_informed": 0.13333333333333333,
+        "hold_pool_given_informed": 0.1346938775510204,
+        "herd_rate": 0.006458333333333332,
+        "herd_given_informed": 0.04217687074829932,
+        "wrong_herd_rate": 0.0016666666666666666,
+        "wrong_trade_rate": 0.10770833333333334,
+        "wrong_herd_given_informed": 0.010884353741496598,
+        "wrong_trade_given_trade": 0.11904213677181671,
+        "wrong_informed_given_trade": 0.39568345323741005,
+        "path_mse": 0.2820750241837815,
+        "expected_path_risk": 0.2528330094176991,
+        "terminal_mse": 0.2798500046495889,
+        "price_mae": 6.1570325098357515,
+        "brier": 0.36574362106099334,
+        "log_loss": 0.9263964085827366,
+        "I_V_A": 0.019590501332856624,
+        "I_E_A": 0.0185484838702608,
+        "I_direction_weighted": 0.0010420174625958005,
+        "private_value_info_loss": 0.004014093164753956,
+        "cost": 0.0053,
+        "surplus_per_turn": 32.34707083333333,
+        "score": 124.69330580410757,
+        "dealer_gross": -0.3667980822650869,
+        "two_sided_spread": 0.9243741798093935,
+        "inventory_util": 0.4570416666666667
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.9047916666666667,
+          "sd": 0.12823000881977945,
+          "se": 0.009067230878807684,
+          "median": 0.9583333333333334,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 0.9172631327006328,
+          "sd": 0.12182400227974774,
+          "se": 0.008614257812329504,
+          "median": 1.0,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 0.849375,
+          "sd": 0.16795344445965568,
+          "se": 0.01187610195010607,
+          "median": 0.9166666666666666,
+          "q05": 0.49791666666666673,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 58,
+          "mean": 0.14984335587783865,
+          "sd": 0.18551244145701884,
+          "se": 0.024358976938819256,
+          "median": 0.08012820512820512,
+          "q05": 0.0,
+          "q95": 0.4860576923076921
+        },
+        "hold_pool_given_informed": {
+          "n": 58,
+          "mean": 0.13142111719697927,
+          "sd": 0.1394405472902709,
+          "se": 0.018309440860692923,
+          "median": 0.09722222222222221,
+          "q05": 0.0,
+          "q95": 0.3667832167832168
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.006458333333333332,
+          "sd": 0.025782525548788373,
+          "se": 0.001823099865166367,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "herd_given_informed": {
+          "n": 58,
+          "mean": 0.047811958156785746,
+          "sd": 0.09323667160300664,
+          "se": 0.01224257475990419,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.25340909090909086
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.0016666666666666666,
+          "sd": 0.010924593066487269,
+          "se": 0.0007724853839016686,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.10770833333333334,
+          "sd": 0.1808880967876659,
+          "se": 0.01279071998744871,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5
+        },
+        "wrong_herd_given_informed": {
+          "n": 58,
+          "mean": 0.010439560439560439,
+          "sd": 0.03524862895760959,
+          "se": 0.0046283717316196364,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.10642857142857137
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.13335179610214945,
+          "sd": 0.21727621158223392,
+          "se": 0.015363748260032069,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6
+        },
+        "wrong_informed_given_trade": {
+          "n": 58,
+          "mean": 0.3634946949602122,
+          "sd": 0.2561236399513405,
+          "se": 0.03363068153305845,
+          "median": 0.3333333333333333,
+          "q05": 0.0,
+          "q95": 0.7708333333333331
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.2820750241837815,
+          "sd": 0.46909873816595754,
+          "se": 0.03317028988032013,
+          "median": 0.0036020872316848782,
+          "q05": 0.00037100009244867254,
+          "q95": 1.2215793825627195
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.2528330094176991,
+          "sd": 0.17812453716041077,
+          "se": 0.012595306812184162,
+          "median": 0.19116467777162827,
+          "q05": 0.06844914737562227,
+          "q95": 0.6284845161085639
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.2798500046495889,
+          "sd": 0.5257153754319625,
+          "se": 0.03717369069419724,
+          "median": 0.0001641770199357762,
+          "q05": 2.3759968153276144e-09,
+          "q95": 1.3570657268182411
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 6.1570325098357515,
+          "sd": 8.565938007311049,
+          "se": 0.6057032852193225,
+          "median": 0.9071766708227638,
+          "q05": 0.24389920140815308,
+          "q95": 22.037153789059282
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.36574362106099334,
+          "sd": 0.474205281896694,
+          "se": 0.03353137705036307,
+          "median": 0.08585998491886132,
+          "q05": 0.02040003194109382,
+          "q95": 1.350919601728456
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.9263964085827366,
+          "sd": 1.0719382074731136,
+          "se": 0.07579747755171909,
+          "median": 0.34927035543422985,
+          "q05": 0.11267302153420314,
+          "q95": 3.0559265494382486
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.019590501332856624,
+          "sd": 0.01215647247617323,
+          "se": 0.0008595924123209712,
+          "median": 0.017550952537030387,
+          "q05": 0.002174270372424102,
+          "q95": 0.04285257259724123
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.0185484838702608,
+          "sd": 0.01224735904165791,
+          "se": 0.0008660190629982685,
+          "median": 0.016879875240474886,
+          "q05": 0.0004030419353835897,
+          "q95": 0.041531042877791156
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.0010420174625958005,
+          "sd": 0.0006859735050246522,
+          "se": 4.850565171172358e-05,
+          "median": 0.000837674536764903,
+          "q05": 0.00040616741057616034,
+          "q95": 0.0027218580789244093
+        },
+        "private_value_info_loss": {
+          "n": 58,
+          "mean": 0.004216688864126589,
+          "sd": 0.004232918994899836,
+          "se": 0.0005558094938044596,
+          "median": 0.004048379894894229,
+          "q05": 0.0,
+          "q95": 0.011620293688418217
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.0053,
+          "sd": 0.005003516351466935,
+          "se": 0.00035380203419000425,
+          "median": 0.01,
+          "q05": 0.0,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 32.34707083333333,
+          "sd": 10.978262631350185,
+          "se": 0.7762803952274586,
+          "median": 37.583333333333336,
+          "q05": 11.872520833333335,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 200,
+          "mean": 124.69330580410757,
+          "sd": 145.11158372212483,
+          "se": 10.26093848786339,
+          "median": 82.14768705572999,
+          "q05": 0.10021342619006511,
+          "q95": 383.950728839373
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": -0.3667980822650869,
+          "sd": 42.642209207035805,
+          "se": 3.015259529507045,
+          "median": 5.60243445759385,
+          "q05": -87.98524863974504,
+          "q95": 87.01687533178442
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 0.989111001604887,
+          "sd": 0.5204939678115368,
+          "se": 0.03680448142062302,
+          "median": 0.8404486242669542,
+          "q05": 0.34854902148397326,
+          "q95": 2.0875723174106144
+        },
+        "inventory_util": {
+          "n": 200,
+          "mean": 0.4570416666666667,
+          "sd": 0.18653571602477498,
+          "se": 0.013190066973460653,
+          "median": 0.45,
+          "q05": 0.16666666666666666,
+          "q95": 0.775
+        }
+      },
+      "counts": {
+        "informed": 735,
+        "pool": 98,
+        "herd": 31,
+        "wrong_herd": 8,
+        "trades": 4343,
+        "demand": 4065,
+        "fulfilled": 3787,
+        "interventions": 106,
+        "T": 4800
+      }
+    },
+    {
+      "environment": "V-rare",
+      "policy": "fixed_event_1",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.9979166666666667,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.34210526315789475,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.006666666666666666,
+        "herd_given_informed": 0.14035087719298245,
+        "wrong_herd_rate": 0.002916666666666667,
+        "wrong_trade_rate": 0.036875,
+        "wrong_herd_given_informed": 0.06140350877192982,
+        "wrong_trade_given_trade": 0.036951983298538625,
+        "wrong_informed_given_trade": 0.3669724770642202,
+        "path_mse": 0.08575172020942973,
+        "expected_path_risk": 0.07466262891201993,
+        "terminal_mse": 0.09637325548914905,
+        "price_mae": 1.886797700502283,
+        "brier": 0.11315846650372953,
+        "log_loss": 0.30541676299209997,
+        "I_V_A": 0.008271245846698753,
+        "I_E_A": 0.007824959099487078,
+        "I_direction_weighted": 0.00044628674721165643,
+        "private_value_info_loss": 0.008879173831216874,
+        "cost": 0.01,
+        "surplus_per_turn": 39.052083333333336,
+        "score": 20.59041285026313,
+        "dealer_gross": 1.4165114716932266,
+        "two_sided_spread": 0.3822421805033011,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.9979166666666667,
+          "sd": 0.00910382755540605,
+          "se": 0.0006437378199180566,
+          "median": 1.0,
+          "q05": 0.9979166666666667,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 17,
+          "mean": 0.3559084514101815,
+          "sd": 0.28976747152380455,
+          "se": 0.07027893482122376,
+          "median": 0.2,
+          "q05": 0.05,
+          "q95": 0.8602564102564102
+        },
+        "hold_pool_given_informed": {
+          "n": 17,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.006666666666666666,
+          "sd": 0.03327045996707881,
+          "se": 0.0023525767855916984,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0020833333333326225
+        },
+        "herd_given_informed": {
+          "n": 17,
+          "mean": 0.13986421114448797,
+          "sd": 0.1535918485577957,
+          "se": 0.03725149499045078,
+          "median": 0.1111111111111111,
+          "q05": 0.0,
+          "q95": 0.4057142857142857
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.002916666666666667,
+          "sd": 0.023072694819443084,
+          "se": 0.001631485896707593,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.036875,
+          "sd": 0.13236783359119356,
+          "se": 0.009359819274330543,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.2937499999999993
+        },
+        "wrong_herd_given_informed": {
+          "n": 17,
+          "mean": 0.058042764617159084,
+          "sd": 0.12522424297826817,
+          "se": 0.0303713400404359,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3466666666666666
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.03785326086956522,
+          "sd": 0.13605028855442935,
+          "se": 0.009620208161922352,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3057971014492749
+        },
+        "wrong_informed_given_trade": {
+          "n": 17,
+          "mean": 0.35492118415993845,
+          "sd": 0.27883052246103773,
+          "se": 0.06762633504429506,
+          "median": 0.26666666666666666,
+          "q05": 0.0,
+          "q95": 0.7952380952380952
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.08575172020942973,
+          "sd": 0.28796419477675533,
+          "se": 0.02036214348655675,
+          "median": 1.1737146051692936e-05,
+          "q05": 1.582445921278234e-06,
+          "q95": 0.9098785682936767
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.07466262891201993,
+          "sd": 0.14070444843235458,
+          "se": 0.00994930696296308,
+          "median": 0.013435962657433694,
+          "q05": 0.0036523601176556043,
+          "q95": 0.3551017253286454
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.09637325548914905,
+          "sd": 0.372863999381344,
+          "se": 0.0263654662422885,
+          "median": 9.241231902276093e-08,
+          "q05": 4.949694157405038e-12,
+          "q95": 0.8702700364559482
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 1.886797700502283,
+          "sd": 5.4666435571177905,
+          "se": 0.3865500729567739,
+          "median": 0.04904709807437886,
+          "q05": 0.012690394507900351,
+          "q95": 18.99150540561244
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.11315846650372953,
+          "sd": 0.3397727601989912,
+          "se": 0.024025562279917735,
+          "median": 0.0004857318029968176,
+          "q05": 7.399172638090694e-05,
+          "q95": 1.066183490986162
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.30541676299209997,
+          "sd": 0.829653684421598,
+          "se": 0.058665374629091584,
+          "median": 0.019614927691512185,
+          "q05": 0.005312392408970553,
+          "q95": 2.3357610849075714
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.008271245846698753,
+          "sd": 0.012106525999274238,
+          "se": 0.0008560606630698057,
+          "median": 0.002279633203676219,
+          "q05": 0.00047627537059946503,
+          "q95": 0.03236226446108864
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.007824959099487078,
+          "sd": 0.011610761501263604,
+          "se": 0.0008210048192283194,
+          "median": 0.0022339384842668484,
+          "q05": 0.00042716289895563674,
+          "q95": 0.031336454038344896
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.00044628674721165643,
+          "sd": 0.001089998765143871,
+          "se": 7.707455183181942e-05,
+          "median": 4.569471940937381e-05,
+          "q05": 1.541344910595971e-05,
+          "q95": 0.002124269653669809
+        },
+        "private_value_info_loss": {
+          "n": 17,
+          "mean": 0.00922470813294913,
+          "sd": 0.007592223131062875,
+          "se": 0.0018413845825076395,
+          "median": 0.005219565822779343,
+          "q05": 0.001384281966062799,
+          "q95": 0.022743958981133884
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.01,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.01,
+          "q05": 0.01,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 39.052083333333336,
+          "sd": 6.496770232245116,
+          "se": 0.4593910287031423,
+          "median": 40.999583333333334,
+          "q05": 18.79125,
+          "q95": 40.999583333333334
+        },
+        "score": {
+          "n": 200,
+          "mean": 20.59041285026313,
+          "sd": 69.11140674642128,
+          "se": 4.88691443677362,
+          "median": 0.012816915052406305,
+          "q05": 0.010379787021106776,
+          "q95": 218.38085639048242
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": 1.4165114716932266,
+          "sd": 54.913370378280646,
+          "se": 3.8829616572290733,
+          "median": 0.5583731787092245,
+          "q05": -5.416640011211996,
+          "q95": 26.15049853644047
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 0.3822421805033011,
+          "sd": 0.6715637742841748,
+          "se": 0.047486729879557196,
+          "median": 0.06585662468144501,
+          "q05": 0.020852424395025354,
+          "q95": 1.9425805154092373
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 228,
+        "pool": 78,
+        "herd": 32,
+        "wrong_herd": 14,
+        "trades": 4790,
+        "demand": 4572,
+        "fulfilled": 4572,
+        "interventions": 200,
+        "T": 4800
+      }
+    },
+    {
+      "environment": "V-rare",
+      "policy": "none",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.998125,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.36403508771929827,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.0075,
+        "herd_given_informed": 0.15789473684210525,
+        "wrong_herd_rate": 0.0016666666666666668,
+        "wrong_trade_rate": 0.033125,
+        "wrong_herd_given_informed": 0.03508771929824561,
+        "wrong_trade_given_trade": 0.03318722604884158,
+        "wrong_informed_given_trade": 0.2831050228310502,
+        "path_mse": 0.08334523216002308,
+        "expected_path_risk": 0.07534113998832329,
+        "terminal_mse": 0.07922362466338577,
+        "price_mae": 1.8292834808136762,
+        "brier": 0.10733023000333229,
+        "log_loss": 0.31713444476708524,
+        "I_V_A": 0.011745948574854101,
+        "I_E_A": 0.011305133925643298,
+        "I_direction_weighted": 0.00044081464921079004,
+        "private_value_info_loss": 0.009341157222787593,
+        "cost": 0.0,
+        "surplus_per_turn": 39.0525,
+        "score": 20.00285571840554,
+        "dealer_gross": -2.251857497483665,
+        "two_sided_spread": 0.39238643923280203,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.998125,
+          "sd": 0.008659347347370465,
+          "se": 0.0006123083229975398,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 17,
+          "mean": 0.36556391033034635,
+          "sd": 0.36963779999934127,
+          "se": 0.08965033485989528,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.8944444444444444
+        },
+        "hold_pool_given_informed": {
+          "n": 17,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.0075,
+          "sd": 0.039131412552486214,
+          "se": 0.0027670087173271387,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0020833333333326225
+        },
+        "herd_given_informed": {
+          "n": 17,
+          "mean": 0.15062697778960757,
+          "sd": 0.17597400864884277,
+          "se": 0.042679966177796146,
+          "median": 0.1111111111111111,
+          "q05": 0.0,
+          "q95": 0.4201923076923076
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.0016666666666666668,
+          "sd": 0.017141477836616868,
+          "se": 0.0012120855217830698,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.033125,
+          "sd": 0.11779911468679999,
+          "se": 0.00832965528128081,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "wrong_herd_given_informed": {
+          "n": 17,
+          "mean": 0.033005057226510516,
+          "sd": 0.10017241010877884,
+          "se": 0.024295378097128555,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.21809954751131208
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.03388586956521739,
+          "sd": 0.12040198924914121,
+          "se": 0.008513706306641753,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "wrong_informed_given_trade": {
+          "n": 17,
+          "mean": 0.27823316629545003,
+          "sd": 0.27480375096161613,
+          "se": 0.06664969950180435,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.7339366515837104
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.08334523216002308,
+          "sd": 0.2993692557711688,
+          "se": 0.021168603083456344,
+          "median": 0.0001147280092495443,
+          "q05": 2.1329342769889202e-05,
+          "q95": 0.8331370351950443
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.07534113998832329,
+          "sd": 0.14111592895222072,
+          "se": 0.009978403029555431,
+          "median": 0.03380110481427978,
+          "q05": 0.011991136095604944,
+          "q95": 0.2573751759639336
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.07922362466338577,
+          "sd": 0.3269809148923716,
+          "se": 0.02312104222389773,
+          "median": 2.496989371581709e-07,
+          "q05": 7.919024334769175e-11,
+          "q95": 0.5624526254518091
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 1.8292834808136762,
+          "sd": 5.392840918144117,
+          "se": 0.3813314383079992,
+          "median": 0.14347089531127546,
+          "q05": 0.04482664628589575,
+          "q95": 18.130240917486496
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.10733023000333229,
+          "sd": 0.35627184058416866,
+          "se": 0.025192223442287828,
+          "median": 0.0034067324516666446,
+          "q05": 0.0009853571696616633,
+          "q95": 0.914576528328519
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.31713444476708524,
+          "sd": 0.9568581222945546,
+          "se": 0.06766008669079063,
+          "median": 0.051492064788597317,
+          "q05": 0.017810751354747814,
+          "q95": 2.039529874831786
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.011745948574854101,
+          "sd": 0.009387312814087992,
+          "se": 0.0006637832547960991,
+          "median": 0.009056931160547722,
+          "q05": 0.00461004373899865,
+          "q95": 0.033437786069316605
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.011305133925643298,
+          "sd": 0.009335717353581262,
+          "se": 0.0006601349047958239,
+          "median": 0.008596401462902283,
+          "q05": 0.004329355648587371,
+          "q95": 0.0331810466678245
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.00044081464921079004,
+          "sd": 0.0011622208038748875,
+          "se": 8.218142116560134e-05,
+          "median": 0.00015478474809102046,
+          "q05": 9.792086484172902e-05,
+          "q95": 0.0008381196767574419
+        },
+        "private_value_info_loss": {
+          "n": 17,
+          "mean": 0.009383989509415403,
+          "sd": 0.0095320517823138,
+          "se": 0.0023118621369021693,
+          "median": 0.006524457278474179,
+          "q05": 0.0,
+          "q95": 0.023625335633182597
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 39.0525,
+          "sd": 6.496770232245116,
+          "se": 0.4593910287031423,
+          "median": 41.0,
+          "q05": 18.791666666666668,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 200,
+          "mean": 20.00285571840554,
+          "sd": 71.8486213850805,
+          "se": 5.080464740029522,
+          "median": 0.02753472221989063,
+          "q05": 0.005119042264773408,
+          "q95": 199.95288844681062
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": -2.251857497483665,
+          "sd": 48.25509090351428,
+          "se": 3.412150200464823,
+          "median": 1.4674660005800135,
+          "q05": -49.64003285959131,
+          "q95": 17.36318274305708
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 0.39238643923280203,
+          "sd": 0.6185024399430774,
+          "se": 0.043734726946417536,
+          "median": 0.1960108385976384,
+          "q05": 0.06936605204876826,
+          "q95": 1.6162889639443392
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 228,
+        "pool": 83,
+        "herd": 36,
+        "wrong_herd": 8,
+        "trades": 4791,
+        "demand": 4572,
+        "fulfilled": 4572,
+        "interventions": 0,
+        "T": 4800
+      }
+    },
+    {
+      "environment": "V-rare",
+      "policy": "random_event_matched",
+      "n": 200,
+      "metrics": {
+        "trade_rate": 0.9983333333333333,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.36403508771929827,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.007291666666666666,
+        "herd_given_informed": 0.15350877192982457,
+        "wrong_herd_rate": 0.0016666666666666666,
+        "wrong_trade_rate": 0.03375,
+        "wrong_herd_given_informed": 0.03508771929824561,
+        "wrong_trade_given_trade": 0.03380634390651085,
+        "wrong_informed_given_trade": 0.29545454545454547,
+        "path_mse": 0.07948307974302642,
+        "expected_path_risk": 0.0709944783208018,
+        "terminal_mse": 0.07486041654632355,
+        "price_mae": 1.786325228787718,
+        "brier": 0.10877798419352244,
+        "log_loss": 0.3176178823730666,
+        "I_V_A": 0.010922236502116087,
+        "I_E_A": 0.010506965858410076,
+        "I_direction_weighted": 0.00041527064370599305,
+        "private_value_info_loss": 0.009324000324564251,
+        "cost": 0.0053,
+        "surplus_per_turn": 39.052279166666665,
+        "score": 19.08123913832634,
+        "dealer_gross": -1.945531300430242,
+        "two_sided_spread": 0.3715878203288856,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 200,
+          "mean": 0.9983333333333333,
+          "sd": 0.008185455090700573,
+          "se": 0.0005787990801732322,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 200,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 17,
+          "mean": 0.3686747700588531,
+          "sd": 0.3626006568399013,
+          "se": 0.08794357694525035,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.8944444444444444
+        },
+        "hold_pool_given_informed": {
+          "n": 17,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 200,
+          "mean": 0.007291666666666666,
+          "sd": 0.0381555624129507,
+          "se": 0.0026980056922183988,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0020833333333326225
+        },
+        "herd_given_informed": {
+          "n": 17,
+          "mean": 0.14845880282731494,
+          "sd": 0.17169861848409798,
+          "se": 0.041643031751915575,
+          "median": 0.1111111111111111,
+          "q05": 0.0,
+          "q95": 0.4201923076923076
+        },
+        "wrong_herd_rate": {
+          "n": 200,
+          "mean": 0.0016666666666666666,
+          "sd": 0.014967860599339942,
+          "se": 0.0010583875729648215,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 200,
+          "mean": 0.03375,
+          "sd": 0.11957008765843807,
+          "se": 0.008454881981035148,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "wrong_herd_given_informed": {
+          "n": 17,
+          "mean": 0.0345133528524532,
+          "sd": 0.0894148419795095,
+          "se": 0.02168628458702528,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.20784313725490186
+        },
+        "wrong_trade_given_trade": {
+          "n": 200,
+          "mean": 0.03443840579710145,
+          "sd": 0.12197406500373406,
+          "se": 0.00862486884930291,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "wrong_informed_given_trade": {
+          "n": 17,
+          "mean": 0.29091558191904215,
+          "sd": 0.2812249726250775,
+          "se": 0.0682070745114488,
+          "median": 0.26666666666666666,
+          "q05": 0.0,
+          "q95": 0.7313725490196078
+        },
+        "path_mse": {
+          "n": 200,
+          "mean": 0.07948307974302642,
+          "sd": 0.2800983612699757,
+          "se": 0.019805945065323925,
+          "median": 9.975495558541773e-05,
+          "q05": 1.970672582622297e-05,
+          "q95": 0.8331370351950443
+        },
+        "expected_path_risk": {
+          "n": 200,
+          "mean": 0.0709944783208018,
+          "sd": 0.13041067245575894,
+          "se": 0.009221427083256486,
+          "median": 0.03213753685217387,
+          "q05": 0.010085981040097277,
+          "q95": 0.2864703137940675
+        },
+        "terminal_mse": {
+          "n": 200,
+          "mean": 0.07486041654632355,
+          "sd": 0.30884706482422597,
+          "se": 0.021838785388677142,
+          "median": 1.7388989107988882e-07,
+          "q05": 1.959967603789381e-11,
+          "q95": 0.5624526254518091
+        },
+        "price_mae": {
+          "n": 200,
+          "mean": 1.786325228787718,
+          "sd": 5.271997343394742,
+          "se": 0.37278650719118855,
+          "median": 0.13457672823002131,
+          "q05": 0.03646397408503748,
+          "q95": 18.130240917486496
+        },
+        "brier": {
+          "n": 200,
+          "mean": 0.10877798419352244,
+          "sd": 0.3575135205179692,
+          "se": 0.02528002347241319,
+          "median": 0.003116603277863078,
+          "q05": 0.0009351225781086413,
+          "q95": 1.1559732051219753
+        },
+        "log_loss": {
+          "n": 200,
+          "mean": 0.3176178823730666,
+          "sd": 0.9439633853452728,
+          "se": 0.06674829109694524,
+          "median": 0.047923611633281,
+          "q05": 0.015048475983157061,
+          "q95": 2.535504731214952
+        },
+        "I_V_A": {
+          "n": 200,
+          "mean": 0.010922236502116087,
+          "sd": 0.009561834565659498,
+          "se": 0.0006761238061961757,
+          "median": 0.008349031272526057,
+          "q05": 0.0014285514823664264,
+          "q95": 0.031077682323154176
+        },
+        "I_E_A": {
+          "n": 200,
+          "mean": 0.010506965858410076,
+          "sd": 0.009459606741288063,
+          "se": 0.0006688952074122768,
+          "median": 0.008079209518711786,
+          "q05": 0.0010107290104649656,
+          "q95": 0.028465370272544446
+        },
+        "I_direction_weighted": {
+          "n": 200,
+          "mean": 0.00041527064370599305,
+          "sd": 0.0010622836813051354,
+          "se": 7.511479945946705e-05,
+          "median": 0.00015478474809102046,
+          "q05": 5.901130621519165e-05,
+          "q95": 0.0015423209822297956
+        },
+        "private_value_info_loss": {
+          "n": 17,
+          "mean": 0.009436127962889377,
+          "sd": 0.009341347246672505,
+          "se": 0.002265609493153144,
+          "median": 0.006397800259478344,
+          "q05": 0.0,
+          "q95": 0.023625335633182597
+        },
+        "cost": {
+          "n": 200,
+          "mean": 0.0053,
+          "sd": 0.005003516351466935,
+          "se": 0.00035380203419000425,
+          "median": 0.01,
+          "q05": 0.0,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 200,
+          "mean": 39.052279166666665,
+          "sd": 6.496765919137354,
+          "se": 0.4593907237203676,
+          "median": 40.999583333333334,
+          "q05": 18.791666666666668,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 200,
+          "mean": 19.08123913832634,
+          "sd": 67.22350642866313,
+          "se": 4.753419725084517,
+          "median": 0.02774907360221315,
+          "q05": 0.006674780779165054,
+          "q95": 199.95288844681062
+        },
+        "dealer_gross": {
+          "n": 200,
+          "mean": -1.945531300430242,
+          "sd": 47.27392879163899,
+          "se": 3.3427715621897898,
+          "median": 1.4108339864108108,
+          "q05": -49.64003285959131,
+          "q95": 11.506388831372355
+        },
+        "two_sided_spread": {
+          "n": 200,
+          "mean": 0.3715878203288856,
+          "sd": 0.5855116644430004,
+          "se": 0.04140192683914679,
+          "median": 0.17979753424168526,
+          "q05": 0.059934521819365635,
+          "q95": 1.6839104216580794
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 228,
+        "pool": 83,
+        "herd": 35,
+        "wrong_herd": 8,
+        "trades": 4792,
+        "demand": 4572,
+        "fulfilled": 4572,
+        "interventions": 106,
+        "T": 4800
+      }
+    }
+  ],
+  "holdout_summaries": [
+    {
+      "environment": "H-cap",
+      "policy": "fixed_event_1",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.8741666666666666,
+        "liquidity_fulfillment": 0.9071442476153397,
+        "capacity_rate": 0.79725,
+        "pool_given_informed": 0.0776361529548088,
+        "hold_pool_given_informed": 0.19582850521436848,
+        "herd_rate": 0.0045,
+        "herd_given_informed": 0.031286210892236384,
+        "wrong_herd_rate": 0.002,
+        "wrong_trade_rate": 0.07791666666666668,
+        "wrong_herd_given_informed": 0.013904982618771726,
+        "wrong_trade_given_trade": 0.08913250714966635,
+        "wrong_informed_given_trade": 0.36666666666666664,
+        "path_mse": 0.18950396160700428,
+        "expected_path_risk": 0.20533515975114813,
+        "terminal_mse": 0.1506157131923065,
+        "price_mae": 4.467287710600263,
+        "brier": 0.2238699942794635,
+        "log_loss": 0.5729032291858259,
+        "I_V_A": 0.0199748542391698,
+        "I_E_A": 0.016400434696256808,
+        "I_direction_weighted": 0.00357441954291297,
+        "private_value_info_loss": 0.011674590394402466,
+        "cost": 0.01,
+        "surplus_per_turn": 31.842916666666667,
+        "score": 123.71895078568102,
+        "dealer_gross": 1.403616503500343,
+        "two_sided_spread": 1.4853594409993998,
+        "inventory_util": 0.5011666666666666
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.8741666666666666,
+          "sd": 0.14421458210383153,
+          "se": 0.006449472178617839,
+          "median": 0.9166666666666666,
+          "q05": 0.5833333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 0.8928464424464424,
+          "sd": 0.12829290347206482,
+          "se": 0.0057374330638871145,
+          "median": 0.9166666666666666,
+          "q05": 0.6245192307692308,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 0.79725,
+          "sd": 0.1820897237673505,
+          "se": 0.008143300006959096,
+          "median": 0.8333333333333334,
+          "q05": 0.4562500000000001,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 118,
+          "mean": 0.07923620599081059,
+          "sd": 0.11693966685874195,
+          "se": 0.01076516891356436,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3156249999999998
+        },
+        "hold_pool_given_informed": {
+          "n": 118,
+          "mean": 0.19549983401094542,
+          "sd": 0.18388738080143457,
+          "se": 0.01692820553176041,
+          "median": 0.1875,
+          "q05": 0.0,
+          "q95": 0.5044117647058821
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.0045,
+          "sd": 0.019037312914654353,
+          "se": 0.0008513745157220356,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "herd_given_informed": {
+          "n": 118,
+          "mean": 0.03333320468165932,
+          "sd": 0.06680886147121794,
+          "se": 0.006150254212108847,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.1445054945054944
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.002,
+          "sd": 0.014549954643848685,
+          "se": 0.0006506937530636879,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.07791666666666668,
+          "sd": 0.15064238883589148,
+          "se": 0.006736932434600175,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.4166666666666667
+        },
+        "wrong_herd_given_informed": {
+          "n": 118,
+          "mean": 0.015350507474136585,
+          "sd": 0.0566836554710158,
+          "se": 0.005218153447631058,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0922727272727272
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.10404401748324214,
+          "sd": 0.19211570564357142,
+          "se": 0.008591675547287313,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5010869565217382
+        },
+        "wrong_informed_given_trade": {
+          "n": 118,
+          "mean": 0.35108524188783413,
+          "sd": 0.21553882848545497,
+          "se": 0.019841957467524998,
+          "median": 0.3333333333333333,
+          "q05": 0.0,
+          "q95": 0.6791666666666659
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.18950396160700428,
+          "sd": 0.4040955487400979,
+          "se": 0.018071702327758767,
+          "median": 0.0015630263466179738,
+          "q05": 5.1747912247635746e-05,
+          "q95": 1.117601795046935
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.20533515975114813,
+          "sd": 0.22412901123272586,
+          "se": 0.010023354096923778,
+          "median": 0.07268817109873629,
+          "q05": 0.012078885671477487,
+          "q95": 0.6660202730813509
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.1506157131923065,
+          "sd": 0.45177465406653833,
+          "se": 0.020203976740084627,
+          "median": 1.2293176782467417e-05,
+          "q05": 1.1962814643335725e-11,
+          "q95": 1.0
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 4.467287710600263,
+          "sd": 7.077056884053031,
+          "se": 0.31649560546750843,
+          "median": 0.573750758358375,
+          "q05": 0.06524085517007296,
+          "q95": 20.913360489439416
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.2238699942794635,
+          "sd": 0.3493419997155728,
+          "se": 0.015623049175194657,
+          "median": 0.013165093424347352,
+          "q05": 0.0009573501448394479,
+          "q95": 1.0257704245975838
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.5729032291858259,
+          "sd": 0.8380731999258273,
+          "se": 0.03747977290309843,
+          "median": 0.11231157404598066,
+          "q05": 0.01799294475450851,
+          "q95": 2.4042434041056766
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.0199748542391698,
+          "sd": 0.015887500732532256,
+          "se": 0.0007105106326103965,
+          "median": 0.017013530092352364,
+          "q05": 0.0019710289529098267,
+          "q95": 0.052683884103864945
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.016400434696256808,
+          "sd": 0.014573870222816298,
+          "se": 0.0006517632902695449,
+          "median": 0.011170781427302677,
+          "q05": 0.0015651737954412422,
+          "q95": 0.04918407342294889
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.00357441954291297,
+          "sd": 0.004909462896287747,
+          "se": 0.00021955785538224802,
+          "median": 0.0006966391088140529,
+          "q05": 0.0001482105390019454,
+          "q95": 0.015054418390642215
+        },
+        "private_value_info_loss": {
+          "n": 118,
+          "mean": 0.011740408918857194,
+          "sd": 0.012144182413082611,
+          "se": 0.0011179626084611065,
+          "median": 0.008370774948775514,
+          "q05": 0.0,
+          "q95": 0.032988823358327514
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.01,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.01,
+          "q05": 0.01,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 31.842916666666667,
+          "sd": 11.271565588954209,
+          "se": 0.5040797373949812,
+          "median": 37.58291666666667,
+          "q05": 10.249583333333334,
+          "q95": 40.999583333333334
+        },
+        "score": {
+          "n": 500,
+          "mean": 123.71895078568102,
+          "sd": 130.50541119318845,
+          "se": 5.836379417190626,
+          "median": 82.51316780113908,
+          "q05": 0.023606601998859517,
+          "q95": 397.2140222939791
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 1.403616503500343,
+          "sd": 28.776577063099428,
+          "se": 1.2869276494570314,
+          "median": 2.0645497163623596,
+          "q05": -54.59731497680283,
+          "q95": 32.66257185344607
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 1.6028392286472115,
+          "sd": 1.7501731570611687,
+          "se": 0.07827012303168378,
+          "median": 0.4618580886120044,
+          "q05": 0.12421127352841738,
+          "q95": 5.083894449917116
+        },
+        "inventory_util": {
+          "n": 500,
+          "mean": 0.5011666666666666,
+          "sd": 0.1772838220243109,
+          "se": 0.00792837354714667,
+          "median": 0.5104166666666666,
+          "q05": 0.22916666666666666,
+          "q95": 0.8020833333333334
+        }
+      },
+      "counts": {
+        "informed": 1726,
+        "pool": 134,
+        "herd": 54,
+        "wrong_herd": 24,
+        "trades": 10490,
+        "demand": 10274,
+        "fulfilled": 9320,
+        "interventions": 500,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-cap",
+      "policy": "none",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.8664166666666666,
+        "liquidity_fulfillment": 0.9054895853611057,
+        "capacity_rate": 0.78725,
+        "pool_given_informed": 0.1100811123986095,
+        "hold_pool_given_informed": 0.24565469293163383,
+        "herd_rate": 0.006333333333333333,
+        "herd_given_informed": 0.0440324449594438,
+        "wrong_herd_rate": 0.0016666666666666666,
+        "wrong_trade_rate": 0.07316666666666667,
+        "wrong_herd_given_informed": 0.011587485515643106,
+        "wrong_trade_given_trade": 0.08444743676060402,
+        "wrong_informed_given_trade": 0.3382084095063985,
+        "path_mse": 0.20409884658646862,
+        "expected_path_risk": 0.21172811275419037,
+        "terminal_mse": 0.1658148131600698,
+        "price_mae": 4.8000579241313694,
+        "brier": 0.2416627957998705,
+        "log_loss": 0.6210467346545736,
+        "I_V_A": 0.02852953160034679,
+        "I_E_A": 0.02520698852995403,
+        "I_direction_weighted": 0.0033225430703926855,
+        "private_value_info_loss": 0.016224587927592394,
+        "cost": 0.0,
+        "surplus_per_turn": 31.78525,
+        "score": 128.60572318075248,
+        "dealer_gross": -0.12779341725264318,
+        "two_sided_spread": 1.458613039291747,
+        "inventory_util": 0.5076666666666667
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.8664166666666666,
+          "sd": 0.1536747192568685,
+          "se": 0.006872542373631079,
+          "median": 0.9166666666666666,
+          "q05": 0.5416666666666666,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 0.889396398046398,
+          "sd": 0.1341840205298686,
+          "se": 0.006000891827980271,
+          "median": 0.9166666666666666,
+          "q05": 0.62375,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 0.78725,
+          "sd": 0.1915989649823824,
+          "se": 0.008568566202384177,
+          "median": 0.8333333333333334,
+          "q05": 0.4166666666666667,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 118,
+          "mean": 0.11141738243885749,
+          "sd": 0.11892315390852636,
+          "se": 0.010947763696860515,
+          "median": 0.07417582417582418,
+          "q05": 0.0,
+          "q95": 0.3598214285714284
+        },
+        "hold_pool_given_informed": {
+          "n": 118,
+          "mean": 0.24446742354827308,
+          "sd": 0.18523273029254708,
+          "se": 0.017052054991132472,
+          "median": 0.256578947368421,
+          "q05": 0.0,
+          "q95": 0.5
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.006333333333333333,
+          "sd": 0.02064022054326979,
+          "se": 0.0009230587241067778,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "herd_given_informed": {
+          "n": 118,
+          "mean": 0.04515133020472266,
+          "sd": 0.05988657269998049,
+          "se": 0.005513005878052471,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.1445054945054944
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.0016666666666666666,
+          "sd": 0.010079289311998084,
+          "se": 0.000450759521330296,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.07316666666666667,
+          "sd": 0.14186045137464254,
+          "se": 0.0063441922518500836,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.37708333333333144
+        },
+        "wrong_herd_given_informed": {
+          "n": 118,
+          "mean": 0.012044310746887228,
+          "sd": 0.034059243406770426,
+          "se": 0.0031354074985093677,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0844696969696969
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.10214571934474344,
+          "sd": 0.1898230517586903,
+          "se": 0.00848914494857785,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5
+        },
+        "wrong_informed_given_trade": {
+          "n": 118,
+          "mean": 0.32387455238900903,
+          "sd": 0.22626800567557218,
+          "se": 0.020829658286740552,
+          "median": 0.3076923076923077,
+          "q05": 0.0,
+          "q95": 0.7142857142857143
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.20409884658646862,
+          "sd": 0.41892594955790374,
+          "se": 0.018734938015002416,
+          "median": 0.0036949250224232013,
+          "q05": 0.000560558659729115,
+          "q95": 1.178489369679568
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.21172811275419037,
+          "sd": 0.1954369058718687,
+          "se": 0.008740204136834524,
+          "median": 0.12614424962718393,
+          "q05": 0.037210637631764396,
+          "q95": 0.6086888548243218
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.1658148131600698,
+          "sd": 0.48982434669851366,
+          "se": 0.021905610725046022,
+          "median": 2.523085484913411e-05,
+          "q05": 1.7187475839857852e-10,
+          "q95": 0.910032390787074
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 4.8000579241313694,
+          "sd": 7.271602472640236,
+          "se": 0.3251959486835824,
+          "median": 0.8457899160746065,
+          "q05": 0.222767338564342,
+          "q95": 21.33915493609626
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.2416627957998705,
+          "sd": 0.3643212690822067,
+          "se": 0.01629294246633613,
+          "median": 0.04330193255166001,
+          "q05": 0.010060837656695564,
+          "q95": 1.1154266805677466
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.6210467346545736,
+          "sd": 0.8271961281023681,
+          "se": 0.03699333546323038,
+          "median": 0.2116487774070474,
+          "q05": 0.06029148481717514,
+          "q95": 2.448899171356157
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.02852953160034679,
+          "sd": 0.013186431491729518,
+          "se": 0.0005897151439230231,
+          "median": 0.024445709555601422,
+          "q05": 0.014379982729280077,
+          "q95": 0.05402314044954478
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.02520698852995403,
+          "sd": 0.013305044956590881,
+          "se": 0.000595019699332559,
+          "median": 0.021484790916933175,
+          "q05": 0.007071884841177324,
+          "q95": 0.05119364140369621
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0033225430703926855,
+          "sd": 0.0040814196730082335,
+          "se": 0.00018252663667102747,
+          "median": 0.0016157510068951248,
+          "q05": 0.0007818033038350289,
+          "q95": 0.013811257751597245
+        },
+        "private_value_info_loss": {
+          "n": 118,
+          "mean": 0.01628418618203256,
+          "sd": 0.012585606751760884,
+          "se": 0.0011585990126520833,
+          "median": 0.016471919562761766,
+          "q05": 0.0,
+          "q95": 0.03890309223160287
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 31.78525,
+          "sd": 11.373885099981921,
+          "se": 0.5086556050366313,
+          "median": 37.583333333333336,
+          "q05": 10.25,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 128.60572318075248,
+          "sd": 135.9021625120105,
+          "se": 6.077729473321581,
+          "median": 83.06148604393854,
+          "q05": 0.14961885643808281,
+          "q95": 396.8358691420895
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": -0.12779341725264318,
+          "sd": 28.31202725690069,
+          "se": 1.2661523505451369,
+          "median": 5.65884539447425,
+          "q05": -61.50572624353203,
+          "q95": 24.647997745401558
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 1.5990589458077833,
+          "sd": 1.3517821272551398,
+          "se": 0.060453534546235276,
+          "median": 1.046385153202257,
+          "q05": 0.40425353213682663,
+          "q95": 4.524644547896284
+        },
+        "inventory_util": {
+          "n": 500,
+          "mean": 0.5076666666666667,
+          "sd": 0.18286001556602755,
+          "se": 0.008177748503446144,
+          "median": 0.5104166666666666,
+          "q05": 0.22864583333333335,
+          "q95": 0.8125
+        }
+      },
+      "counts": {
+        "informed": 1726,
+        "pool": 190,
+        "herd": 76,
+        "wrong_herd": 20,
+        "trades": 10397,
+        "demand": 10274,
+        "fulfilled": 9303,
+        "interventions": 0,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-cap",
+      "policy": "random_event_matched",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.86975,
+        "liquidity_fulfillment": 0.9062682499513335,
+        "capacity_rate": 0.7898333333333334,
+        "pool_given_informed": 0.10081112398609501,
+        "hold_pool_given_informed": 0.2213209733487833,
+        "herd_rate": 0.005666666666666666,
+        "herd_given_informed": 0.039397450753186555,
+        "wrong_herd_rate": 0.00175,
+        "wrong_trade_rate": 0.07558333333333332,
+        "wrong_herd_given_informed": 0.01216685979142526,
+        "wrong_trade_given_trade": 0.08690236658043499,
+        "wrong_informed_given_trade": 0.3552397868561279,
+        "path_mse": 0.203285806860849,
+        "expected_path_risk": 0.2069299887006239,
+        "terminal_mse": 0.16603223770147427,
+        "price_mae": 4.719950139403389,
+        "brier": 0.23504318063790172,
+        "log_loss": 0.6039170460428949,
+        "I_V_A": 0.026443033382919975,
+        "I_E_A": 0.02304899746574917,
+        "I_direction_weighted": 0.0033940359171707596,
+        "private_value_info_loss": 0.014700071157810968,
+        "cost": 0.0055,
+        "surplus_per_turn": 31.81235416666667,
+        "score": 127.76009364660375,
+        "dealer_gross": 0.6180978825176406,
+        "two_sided_spread": 1.4401768819325487,
+        "inventory_util": 0.5066875
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.86975,
+          "sd": 0.1488126342837434,
+          "se": 0.006655103323385318,
+          "median": 0.9166666666666666,
+          "q05": 0.5416666666666666,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 0.890511161061161,
+          "sd": 0.13210715031667591,
+          "se": 0.005908011368437404,
+          "median": 0.9166666666666666,
+          "q05": 0.625,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 0.7898333333333334,
+          "sd": 0.18809545099832004,
+          "se": 0.008411884293814485,
+          "median": 0.8333333333333334,
+          "q05": 0.4166666666666667,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 118,
+          "mean": 0.10104560275626026,
+          "sd": 0.11161527361851906,
+          "se": 0.010275018786298499,
+          "median": 0.07142857142857142,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "hold_pool_given_informed": {
+          "n": 118,
+          "mean": 0.21888030466964717,
+          "sd": 0.18451717209367055,
+          "se": 0.016986182519580995,
+          "median": 0.23076923076923078,
+          "q05": 0.0,
+          "q95": 0.5049999999999997
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.005666666666666666,
+          "sd": 0.019629727659127075,
+          "se": 0.0008778681085123192,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "herd_given_informed": {
+          "n": 118,
+          "mean": 0.03968428077580882,
+          "sd": 0.05673073949322724,
+          "se": 0.005222487883206699,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.13476190476190467
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.00175,
+          "sd": 0.01023650139503287,
+          "se": 0.0004577902594212985,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.07558333333333332,
+          "sd": 0.14603540728316788,
+          "se": 0.006530901956140625,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.4166666666666667
+        },
+        "wrong_herd_given_informed": {
+          "n": 118,
+          "mean": 0.012239360518208184,
+          "sd": 0.03264735141386693,
+          "se": 0.003005432305321284,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0844696969696969
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.10343986635289301,
+          "sd": 0.191766391459468,
+          "se": 0.00857605374206411,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.5010869565217382
+        },
+        "wrong_informed_given_trade": {
+          "n": 118,
+          "mean": 0.34091600904910974,
+          "sd": 0.20797513772018836,
+          "se": 0.019145663293911357,
+          "median": 0.3333333333333333,
+          "q05": 0.0,
+          "q95": 0.6934615384615384
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.203285806860849,
+          "sd": 0.42167035733021613,
+          "se": 0.018857671661739798,
+          "median": 0.003317082645414837,
+          "q05": 0.000506398137853112,
+          "q95": 1.2211733796592605
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.2069299887006239,
+          "sd": 0.1979422575325618,
+          "se": 0.008852246869251559,
+          "median": 0.11626153335417636,
+          "q05": 0.03631948271213009,
+          "q95": 0.6348418109148583
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.16603223770147427,
+          "sd": 0.4892105422731498,
+          "se": 0.02187816055664595,
+          "median": 1.1114107364944603e-05,
+          "q05": 2.7343917500007395e-11,
+          "q95": 1.0
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 4.719950139403389,
+          "sd": 7.273687370854793,
+          "se": 0.3252891881662608,
+          "median": 0.8146420930581884,
+          "q05": 0.19249632601504454,
+          "q95": 21.762800970240992
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.23504318063790172,
+          "sd": 0.36269078766866714,
+          "se": 0.016220025120801642,
+          "median": 0.040000124954974986,
+          "q05": 0.009538435276242013,
+          "q95": 1.0890684717419212
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.6039170460428949,
+          "sd": 0.8236458505344919,
+          "se": 0.03683456222361511,
+          "median": 0.19774182100735294,
+          "q05": 0.058782604630253664,
+          "q95": 2.466892469422303
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.026443033382919975,
+          "sd": 0.013251267139411464,
+          "se": 0.0005926146822346643,
+          "median": 0.023303382160927373,
+          "q05": 0.010448555897523575,
+          "q95": 0.051898232488276984
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.02304899746574917,
+          "sd": 0.013204357614265862,
+          "se": 0.0005905168244943082,
+          "median": 0.02004344516235543,
+          "q05": 0.00695546431236474,
+          "q95": 0.04869911345829371
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0033940359171707596,
+          "sd": 0.004258998036372467,
+          "se": 0.00019046818250733914,
+          "median": 0.0014283123832244922,
+          "q05": 0.0007818033038350289,
+          "q95": 0.01444920268495581
+        },
+        "private_value_info_loss": {
+          "n": 118,
+          "mean": 0.014664379103550033,
+          "sd": 0.012429668315583583,
+          "se": 0.0011442437160221254,
+          "median": 0.014423856678424178,
+          "q05": 0.0,
+          "q95": 0.03890309223160287
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0055,
+          "sd": 0.004979919597583559,
+          "se": 0.0002227087748536047,
+          "median": 0.01,
+          "q05": 0.0,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 31.81235416666667,
+          "sd": 11.331693481702878,
+          "se": 0.506768738505578,
+          "median": 37.58291666666667,
+          "q05": 10.249583333333334,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 127.76009364660375,
+          "sd": 135.57476615460337,
+          "se": 6.063087863106618,
+          "median": 82.69419653038838,
+          "q05": 0.1403154128084436,
+          "q95": 410.1741660917337
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 0.6180978825176406,
+          "sd": 28.586378580703897,
+          "se": 1.2784217147399575,
+          "median": 5.203121416126357,
+          "q05": -60.973734472723535,
+          "q95": 27.59269480002302
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 1.5715365786234312,
+          "sd": 1.397498738963992,
+          "se": 0.06249804357587439,
+          "median": 0.9579434252518122,
+          "q05": 0.3701816925181688,
+          "q95": 4.675294997524493
+        },
+        "inventory_util": {
+          "n": 500,
+          "mean": 0.5066875,
+          "sd": 0.1811934112918109,
+          "se": 0.008103215694471344,
+          "median": 0.5104166666666666,
+          "q05": 0.22916666666666666,
+          "q95": 0.8026041666666662
+        }
+      },
+      "counts": {
+        "informed": 1726,
+        "pool": 174,
+        "herd": 68,
+        "wrong_herd": 21,
+        "trades": 10437,
+        "demand": 10274,
+        "fulfilled": 9311,
+        "interventions": 275,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-common",
+      "policy": "fixed_event_1",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.9955,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.06552706552706553,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.012916666666666667,
+        "herd_given_informed": 0.049066160177271285,
+        "wrong_herd_rate": 0.0055,
+        "wrong_trade_rate": 0.15833333333333335,
+        "wrong_herd_given_informed": 0.020892687559354226,
+        "wrong_trade_given_trade": 0.15904905407667838,
+        "wrong_informed_given_trade": 0.34814814814814815,
+        "path_mse": 0.35169037051752455,
+        "expected_path_risk": 0.3516198633701458,
+        "terminal_mse": 0.30903814815548425,
+        "price_mae": 7.548643176427486,
+        "brier": 0.357370914810923,
+        "log_loss": 0.8979876128635306,
+        "I_V_A": 0.021493854713052592,
+        "I_E_A": 0.017831165919498713,
+        "I_direction_weighted": 0.0036626887935535726,
+        "private_value_info_loss": 0.0010853212303294614,
+        "cost": 0.01,
+        "surplus_per_turn": 30.206333333333333,
+        "score": 84.4156889242059,
+        "dealer_gross": 0.9708441406166541,
+        "two_sided_spread": 1.9933430175772375,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.9955,
+          "sd": 0.012945469104697639,
+          "se": 0.0005789389783745452,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 201,
+          "mean": 0.07025986921959844,
+          "sd": 0.1428218067296496,
+          "se": 0.010073873522576238,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3333333333333333
+        },
+        "hold_pool_given_informed": {
+          "n": 201,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.012916666666666667,
+          "sd": 0.044098616611921986,
+          "se": 0.0019721500891591802,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.125
+        },
+        "herd_given_informed": {
+          "n": 201,
+          "mean": 0.04970856516764747,
+          "sd": 0.10049608242571105,
+          "se": 0.007088447114993962,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.2857142857142857
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.0055,
+          "sd": 0.028367106281234875,
+          "se": 0.0012686155593960489,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0020833333333314386
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.15833333333333335,
+          "sd": 0.22664205729112855,
+          "se": 0.010135740933267304,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_herd_given_informed": {
+          "n": 201,
+          "mean": 0.021709036979241682,
+          "sd": 0.07159857843720982,
+          "se": 0.0050501743402393915,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.15789473684210525
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.16040217391304348,
+          "sd": 0.229921323371378,
+          "se": 0.010282394170702246,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_informed_given_trade": {
+          "n": 201,
+          "mean": 0.3506819077027246,
+          "sd": 0.27256231146034116,
+          "se": 0.01922506314368374,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.8125
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.35169037051752455,
+          "sd": 0.5233256373308798,
+          "se": 0.023403833988804974,
+          "median": 0.016046007500564667,
+          "q05": 0.0001101583096965171,
+          "q95": 1.4626186181100054
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.3516198633701458,
+          "sd": 0.2702139106164598,
+          "se": 0.012084333452089122,
+          "median": 0.28525965308664414,
+          "q05": 0.04305194054242791,
+          "q95": 0.6999295745894284
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.30903814815548425,
+          "sd": 0.5483228089972567,
+          "se": 0.024521741490629984,
+          "median": 0.000473237395157623,
+          "q05": 7.645973117331035e-11,
+          "q95": 1.3997610810912569
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 7.548643176427486,
+          "sd": 8.845405111981893,
+          "se": 0.395578542378313,
+          "median": 1.7972589475991776,
+          "q05": 0.11925021690483037,
+          "q95": 23.866742583951275
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.357370914810923,
+          "sd": 0.3985620039109346,
+          "se": 0.017824234679867736,
+          "median": 0.200288646982139,
+          "q05": 0.007875498308826162,
+          "q95": 1.0744849915209016
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.8979876128635306,
+          "sd": 0.9211859861394197,
+          "se": 0.04119668969855843,
+          "median": 0.6021185278213628,
+          "q05": 0.06744022669411788,
+          "q95": 2.4290491270594083
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.021493854713052592,
+          "sd": 0.016020879787348907,
+          "se": 0.0007164755252772906,
+          "median": 0.017765955753665342,
+          "q05": 0.0033018192405607945,
+          "q95": 0.053397106277503936
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.017831165919498713,
+          "sd": 0.01587710043653747,
+          "se": 0.0007100455172337873,
+          "median": 0.011308907930672917,
+          "q05": 0.0025454442171955064,
+          "q95": 0.051260593203849625
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0036626887935535726,
+          "sd": 0.0030125813338025592,
+          "se": 0.00013472673300259015,
+          "median": 0.003467425568238606,
+          "q05": 0.0005470544149017972,
+          "q95": 0.008762674510152967
+        },
+        "private_value_info_loss": {
+          "n": 201,
+          "mean": 0.0011957173139740204,
+          "sd": 0.003721497990286131,
+          "se": 0.0002624942291874907,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.008223744718063548
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.01,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.01,
+          "q05": 0.01,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 30.206333333333333,
+          "sd": 13.39444758828995,
+          "se": 0.5990179065694888,
+          "median": 40.999583333333334,
+          "q05": 8.54125,
+          "q95": 40.999583333333334
+        },
+        "score": {
+          "n": 500,
+          "mean": 84.4156889242059,
+          "sd": 125.59815295941115,
+          "se": 5.616920157313194,
+          "median": 3.8610418001355193,
+          "q05": 0.0364379943271641,
+          "q95": 351.03846834640126
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 0.9708441406166541,
+          "sd": 100.99061553210689,
+          "se": 4.516437628386742,
+          "median": 4.093319734385677,
+          "q05": -150.13491654625312,
+          "q95": 204.7759219003729
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 1.9933430175772375,
+          "sd": 1.4621617697096039,
+          "se": 0.06538986222344134,
+          "median": 1.8861304253541662,
+          "q05": 0.32008763612704394,
+          "q95": 4.3564750596926265
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 3159,
+        "pool": 207,
+        "herd": 155,
+        "wrong_herd": 66,
+        "trades": 11946,
+        "demand": 8841,
+        "fulfilled": 8841,
+        "interventions": 500,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-common",
+      "policy": "none",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.9885,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.06774295663184553,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.012666666666666666,
+        "herd_given_informed": 0.048116492560937,
+        "wrong_herd_rate": 0.005333333333333333,
+        "wrong_trade_rate": 0.15291666666666665,
+        "wrong_herd_given_informed": 0.02025957581513137,
+        "wrong_trade_given_trade": 0.1546956668352723,
+        "wrong_informed_given_trade": 0.3363124793114863,
+        "path_mse": 0.3504486131612662,
+        "expected_path_risk": 0.36320410906326034,
+        "terminal_mse": 0.30002242460306844,
+        "price_mae": 7.8039035029803925,
+        "brier": 0.3784286062431671,
+        "log_loss": 0.9252936981320172,
+        "I_V_A": 0.03175716612799409,
+        "I_E_A": 0.02786033334238679,
+        "I_direction_weighted": 0.0038968327856072848,
+        "private_value_info_loss": 0.001140380000317212,
+        "cost": 0.0,
+        "surplus_per_turn": 30.20675,
+        "score": 84.10766715870389,
+        "dealer_gross": 1.5140576800566412,
+        "two_sided_spread": 2.1848479424989042,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.9885,
+          "sd": 0.018644352776311685,
+          "se": 0.0008338008040863971,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 201,
+          "mean": 0.07230941592281179,
+          "sd": 0.13317691470164006,
+          "se": 0.009393575291837632,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3684210526315789
+        },
+        "hold_pool_given_informed": {
+          "n": 201,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.012666666666666666,
+          "sd": 0.03973442229726338,
+          "se": 0.0017769773860672852,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.08333333333333333
+        },
+        "herd_given_informed": {
+          "n": 201,
+          "mean": 0.050172681678272914,
+          "sd": 0.09317333892239867,
+          "se": 0.006571940612382119,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.2631578947368421
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.005333333333333333,
+          "sd": 0.028152889200589722,
+          "se": 0.0012590354803107666,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.15291666666666665,
+          "sd": 0.2239282566294909,
+          "se": 0.010014376078131191,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_herd_given_informed": {
+          "n": 201,
+          "mean": 0.021613428723774825,
+          "sd": 0.0710779719191914,
+          "se": 0.005013453587732221,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.15384615384615385
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.15758333333333335,
+          "sd": 0.2309514388625806,
+          "se": 0.010328462335962338,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_informed_given_trade": {
+          "n": 201,
+          "mean": 0.3372828744016536,
+          "sd": 0.2938167867381012,
+          "se": 0.02072423823913804,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.8333333333333334
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.3504486131612662,
+          "sd": 0.49180679722416387,
+          "se": 0.021994268607793705,
+          "median": 0.02638967930450033,
+          "q05": 0.0008635973062339855,
+          "q95": 1.317106401608386
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.36320410906326034,
+          "sd": 0.22585830032096682,
+          "se": 0.010100690256004886,
+          "median": 0.2832000962731785,
+          "q05": 0.10416429758764764,
+          "q95": 0.8580642917302564
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.30002242460306844,
+          "sd": 0.5189207674097143,
+          "se": 0.02320684221728957,
+          "median": 0.0010898418879981787,
+          "q05": 7.650128851647176e-10,
+          "q95": 1.4562500891692745
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 7.8039035029803925,
+          "sd": 8.546349775674768,
+          "se": 0.38220438115797717,
+          "median": 2.3618249983375534,
+          "q05": 0.3255214267270327,
+          "q95": 22.739846270084694
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.3784286062431671,
+          "sd": 0.36784872041516276,
+          "se": 0.016450694885692372,
+          "median": 0.18393671078010215,
+          "q05": 0.05897417621154004,
+          "q95": 1.1651699747140276
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.9252936981320172,
+          "sd": 0.7874673580851067,
+          "se": 0.035216610854809344,
+          "median": 0.5602071934323809,
+          "q05": 0.20000832644619393,
+          "q95": 2.694559976574377
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.03175716612799409,
+          "sd": 0.0207765522988105,
+          "se": 0.000929155665564396,
+          "median": 0.026016078878982753,
+          "q05": 0.008454056632600127,
+          "q95": 0.07672943022554764
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.02786033334238679,
+          "sd": 0.0203308337477759,
+          "se": 0.0009092225259854745,
+          "median": 0.021977173829577784,
+          "q05": 0.006104845584360045,
+          "q95": 0.07212891024926915
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0038968327856072848,
+          "sd": 0.0021680057740261303,
+          "se": 9.69561657266895e-05,
+          "median": 0.0029174643142651814,
+          "q05": 0.001942530327681241,
+          "q95": 0.008570955900931935
+        },
+        "private_value_info_loss": {
+          "n": 201,
+          "mean": 0.0012591190658241176,
+          "sd": 0.003296853382878898,
+          "se": 0.00023254210797422193,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.010241085941738472
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 30.20675,
+          "sd": 13.39444758828995,
+          "se": 0.5990179065694888,
+          "median": 41.0,
+          "q05": 8.541666666666666,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 84.10766715870389,
+          "sd": 118.03363133379933,
+          "se": 5.2786244658704895,
+          "median": 6.33352303308008,
+          "q05": 0.20726335349615652,
+          "q95": 316.10553638601266
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 1.5140576800566412,
+          "sd": 104.58477815758782,
+          "se": 4.6771734674420316,
+          "median": 9.254906523065044,
+          "q05": -163.22734508269667,
+          "q95": 196.54967399797158
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 2.1848479424989042,
+          "sd": 1.1706813060589445,
+          "se": 0.05235445960672072,
+          "median": 1.8145641005564621,
+          "q05": 0.8878309061927161,
+          "q95": 4.22730686698701
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 3159,
+        "pool": 214,
+        "herd": 152,
+        "wrong_herd": 64,
+        "trades": 11862,
+        "demand": 8841,
+        "fulfilled": 8841,
+        "interventions": 0,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-common",
+      "policy": "random_event_matched",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.98975,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.06204495093383982,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.012,
+        "herd_given_informed": 0.045584045584045586,
+        "wrong_herd_rate": 0.004416666666666667,
+        "wrong_trade_rate": 0.1525,
+        "wrong_herd_given_informed": 0.016777461221905668,
+        "wrong_trade_given_trade": 0.15407931295781763,
+        "wrong_informed_given_trade": 0.33300395256917,
+        "path_mse": 0.35086364023182637,
+        "expected_path_risk": 0.3608218460065488,
+        "terminal_mse": 0.3018683128138533,
+        "price_mae": 7.753703145392078,
+        "brier": 0.37325981151075527,
+        "log_loss": 0.9106749483420782,
+        "I_V_A": 0.029130509533793408,
+        "I_E_A": 0.02527332260005478,
+        "I_direction_weighted": 0.003857186933738551,
+        "private_value_info_loss": 0.0010728172970604548,
+        "cost": 0.0055,
+        "surplus_per_turn": 30.206520833333332,
+        "score": 84.21277365563833,
+        "dealer_gross": 0.24952405905040817,
+        "two_sided_spread": 2.120190841475225,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.98975,
+          "sd": 0.017962910834958296,
+          "se": 0.0008033257940146851,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 201,
+          "mean": 0.06609049664419102,
+          "sd": 0.13209066556522786,
+          "se": 0.009316957185227778,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.3684210526315789
+        },
+        "hold_pool_given_informed": {
+          "n": 201,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.012,
+          "sd": 0.03843188226856662,
+          "se": 0.0017187260251156759,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.08333333333333333
+        },
+        "herd_given_informed": {
+          "n": 201,
+          "mean": 0.04718818820639439,
+          "sd": 0.0900100058265688,
+          "se": 0.006348816299317719,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.25
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.004416666666666667,
+          "sd": 0.025804118632694155,
+          "se": 0.0011539952672434612,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.1525,
+          "sd": 0.22216289427371314,
+          "se": 0.009935426673482427,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_herd_given_informed": {
+          "n": 201,
+          "mean": 0.01767275911146342,
+          "sd": 0.06502138979763748,
+          "se": 0.004586255223079659,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.14285714285714285
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.1567246376811594,
+          "sd": 0.22867472473604555,
+          "se": 0.010226644584917009,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.6666666666666666
+        },
+        "wrong_informed_given_trade": {
+          "n": 201,
+          "mean": 0.3336937121934349,
+          "sd": 0.28549672896706363,
+          "se": 0.02013738661188888,
+          "median": 0.2222222222222222,
+          "q05": 0.0,
+          "q95": 0.8235294117647058
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.35086364023182637,
+          "sd": 0.4960432930975696,
+          "se": 0.022183730462980358,
+          "median": 0.022841005354915823,
+          "q05": 0.0006149491000480374,
+          "q95": 1.351441203781617
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.3608218460065488,
+          "sd": 0.23521593126119208,
+          "se": 0.010519176233818867,
+          "median": 0.27728341706182,
+          "q05": 0.091709013508633,
+          "q95": 0.855661685871714
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.3018683128138533,
+          "sd": 0.5244548518904053,
+          "se": 0.023454333999130605,
+          "median": 0.0009639142330476524,
+          "q05": 3.439268585265637e-10,
+          "q95": 1.4716124352699709
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 7.753703145392078,
+          "sd": 8.599882141856488,
+          "se": 0.38459842135355193,
+          "median": 2.109435052550624,
+          "q05": 0.2758873728532684,
+          "q95": 23.111301752023017
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.37325981151075527,
+          "sd": 0.36686114684669124,
+          "se": 0.016406529253054684,
+          "median": 0.18250030570481918,
+          "q05": 0.045258717944013996,
+          "q95": 1.1236092862815226
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.9106749483420782,
+          "sd": 0.7894655896046356,
+          "se": 0.03530597448505833,
+          "median": 0.5492974271624861,
+          "q05": 0.1648351092846069,
+          "q95": 2.537556639610586
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.029130509533793408,
+          "sd": 0.019064021366671652,
+          "se": 0.0008525689540077251,
+          "median": 0.025314993520723528,
+          "q05": 0.005617501154227854,
+          "q95": 0.06752978368268009
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.02527332260005478,
+          "sd": 0.018670718763965366,
+          "se": 0.0008349799269001481,
+          "median": 0.02111240674835029,
+          "q05": 0.00361553445570459,
+          "q95": 0.06311438437700118
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.003857186933738551,
+          "sd": 0.002230479941523578,
+          "se": 9.975009543392952e-05,
+          "median": 0.0028325122416160264,
+          "q05": 0.0016798463439723335,
+          "q95": 0.00847701964655068
+        },
+        "private_value_info_loss": {
+          "n": 201,
+          "mean": 0.0011820951909534666,
+          "sd": 0.0032713074205309354,
+          "se": 0.00023074023471971952,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.010241085941738472
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0055,
+          "sd": 0.004979919597583559,
+          "se": 0.0002227087748536047,
+          "median": 0.01,
+          "q05": 0.0,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 30.206520833333332,
+          "sd": 13.394459789084914,
+          "se": 0.5990184522056272,
+          "median": 40.999583333333334,
+          "q05": 8.541666666666666,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 84.21277365563833,
+          "sd": 119.05064224534541,
+          "se": 5.324106576512011,
+          "median": 5.481841285179798,
+          "q05": 0.15613305323673246,
+          "q95": 324.3553889075881
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 0.24952405905040817,
+          "sd": 103.41480024077777,
+          "se": 4.624850464358814,
+          "median": 8.60611157781015,
+          "q05": -163.34935768663917,
+          "q95": 206.2878484310086
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 2.120190841475225,
+          "sd": 1.1733005099856655,
+          "se": 0.05247159396726237,
+          "median": 1.8361834828453607,
+          "q05": 0.7609834376577422,
+          "q95": 4.185481047558635
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 3159,
+        "pool": 196,
+        "herd": 144,
+        "wrong_herd": 53,
+        "trades": 11877,
+        "demand": 8841,
+        "fulfilled": 8841,
+        "interventions": 275,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-rare",
+      "policy": "fixed_event_1",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.997,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.25885558583106266,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.008333333333333333,
+        "herd_given_informed": 0.1362397820163488,
+        "wrong_herd_rate": 0.0045,
+        "wrong_trade_rate": 0.05,
+        "wrong_herd_given_informed": 0.07356948228882834,
+        "wrong_trade_given_trade": 0.05015045135406219,
+        "wrong_informed_given_trade": 0.43982808022922637,
+        "path_mse": 0.10343567035764835,
+        "expected_path_risk": 0.11674165600595947,
+        "terminal_mse": 0.09559424250982733,
+        "price_mae": 2.3213501708564084,
+        "brier": 0.13057203846406687,
+        "log_loss": 0.3645998352977779,
+        "I_V_A": 0.011909050774265375,
+        "I_E_A": 0.011400167361910858,
+        "I_direction_weighted": 0.0005088834123544981,
+        "private_value_info_loss": 0.004333144625091084,
+        "cost": 0.01,
+        "surplus_per_turn": 38.49175,
+        "score": 24.834560885835604,
+        "dealer_gross": 3.358039409204648,
+        "two_sided_spread": 0.4739776405229216,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.997,
+          "sd": 0.010781116126350718,
+          "se": 0.0004821461706367883,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 55,
+          "mean": 0.2639143877512862,
+          "sd": 0.30051175791012924,
+          "se": 0.04052099717031925,
+          "median": 0.11764705882352941,
+          "q05": 0.0,
+          "q95": 0.8523076923076922
+        },
+        "hold_pool_given_informed": {
+          "n": 55,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.008333333333333333,
+          "sd": 0.04026534678677528,
+          "se": 0.001800721051056645,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.041666666666666664
+        },
+        "herd_given_informed": {
+          "n": 55,
+          "mean": 0.1397838347036208,
+          "sd": 0.1802718152821835,
+          "se": 0.02430784661384942,
+          "median": 0.07692307692307693,
+          "q05": 0.0,
+          "q95": 0.5348717948717948
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.0045,
+          "sd": 0.031109431118555533,
+          "se": 0.0013912560544487498,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.05,
+          "sd": 0.1548724344158242,
+          "se": 0.006926105823893217,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.46041666666666475
+        },
+        "wrong_herd_given_informed": {
+          "n": 55,
+          "mean": 0.07982199618563256,
+          "sd": 0.16651315500062172,
+          "se": 0.022452629239947935,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.48666666666666647
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.051271739130434785,
+          "sd": 0.15829507519854055,
+          "se": 0.007079170972947553,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.47934782608695553
+        },
+        "wrong_informed_given_trade": {
+          "n": 55,
+          "mean": 0.4455488228349191,
+          "sd": 0.3080147970677673,
+          "se": 0.04153270676394643,
+          "median": 0.36363636363636365,
+          "q05": 0.0,
+          "q95": 1.0
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.10343567035764835,
+          "sd": 0.3064054542794242,
+          "se": 0.013702868488909928,
+          "median": 2.5716606032891902e-05,
+          "q05": 2.4394728092259325e-06,
+          "q95": 0.9826882425328151
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.11674165600595947,
+          "sd": 0.18769536752869048,
+          "se": 0.008393992017119172,
+          "median": 0.024280918645563435,
+          "q05": 0.005627781549586749,
+          "q95": 0.6134683711078516
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.09559424250982733,
+          "sd": 0.31784809111152235,
+          "se": 0.014214598764878213,
+          "median": 2.928275652251104e-07,
+          "q05": 7.060731297336562e-12,
+          "q95": 0.8619677757574895
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 2.3213501708564084,
+          "sd": 5.9342796998029,
+          "se": 0.2653890561251266,
+          "median": 0.07057916248719431,
+          "q05": 0.0147576753025234,
+          "q95": 19.7946400392195
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.13057203846406687,
+          "sd": 0.3312319751574695,
+          "se": 0.014813144255472466,
+          "median": 0.0014443766055165256,
+          "q05": 0.00017190008589422246,
+          "q95": 0.9083197896407964
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.3645998352977779,
+          "sd": 0.8614166094331975,
+          "se": 0.038523721912800325,
+          "median": 0.035694957293645836,
+          "q05": 0.008204738073528403,
+          "q95": 2.127335088169817
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.011909050774265375,
+          "sd": 0.014129206648159113,
+          "se": 0.0006318773306685146,
+          "median": 0.006629673244807378,
+          "q05": 0.000682226809518203,
+          "q95": 0.04371546276199
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.011400167361910858,
+          "sd": 0.013775318738490331,
+          "se": 0.0006160509822198206,
+          "median": 0.006391572748657301,
+          "q05": 0.0006392855753212909,
+          "q95": 0.042829544161240234
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0005088834123544981,
+          "sd": 0.0009898664046445848,
+          "se": 4.42681713885721e-05,
+          "median": 5.993288720023396e-05,
+          "q05": 1.5306916986214082e-05,
+          "q95": 0.0032878616744226184
+        },
+        "private_value_info_loss": {
+          "n": 55,
+          "mean": 0.0044308255005929805,
+          "sd": 0.005191945237848918,
+          "se": 0.0007000817530548851,
+          "median": 0.0021156201180172083,
+          "q05": 0.0,
+          "q95": 0.014912573933905451
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.01,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.01,
+          "q05": 0.01,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 38.49175,
+          "sd": 7.256911955204122,
+          "se": 0.32453896877134647,
+          "median": 40.999583333333334,
+          "q05": 18.79125,
+          "q95": 40.999583333333334
+        },
+        "score": {
+          "n": 500,
+          "mean": 24.834560885835604,
+          "sd": 73.53730902706181,
+          "se": 3.2886884373383825,
+          "median": 0.016171985447894055,
+          "q05": 0.010585473474214225,
+          "q95": 235.85517820787558
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 3.358039409204648,
+          "sd": 53.50743416294889,
+          "se": 2.3929252017989655,
+          "median": 0.7247912570542567,
+          "q05": -72.06344081485514,
+          "q95": 32.28953417553203
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 0.4739776405229215,
+          "sd": 0.7015907393671169,
+          "se": 0.03137609171218422,
+          "median": 0.09481449932187688,
+          "q05": 0.025662989338214728,
+          "q95": 2.242341065647873
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 734,
+        "pool": 190,
+        "herd": 100,
+        "wrong_herd": 54,
+        "trades": 11964,
+        "demand": 11266,
+        "fulfilled": 11266,
+        "interventions": 500,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-rare",
+      "policy": "none",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.9965,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.3065395095367847,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.008583333333333333,
+        "herd_given_informed": 0.14032697547683923,
+        "wrong_herd_rate": 0.002583333333333333,
+        "wrong_trade_rate": 0.046,
+        "wrong_herd_given_informed": 0.04223433242506812,
+        "wrong_trade_given_trade": 0.04616156547917712,
+        "wrong_informed_given_trade": 0.37427745664739887,
+        "path_mse": 0.1063227818897377,
+        "expected_path_risk": 0.12018765443828504,
+        "terminal_mse": 0.09647164847475048,
+        "price_mae": 2.3838743939440876,
+        "brier": 0.12607253652443065,
+        "log_loss": 0.35901859906135436,
+        "I_V_A": 0.017473638843477905,
+        "I_E_A": 0.016992820397004543,
+        "I_direction_weighted": 0.0004808184464733571,
+        "private_value_info_loss": 0.005200633023330765,
+        "cost": 0.0,
+        "surplus_per_turn": 38.49216666666666,
+        "score": 25.517467653537054,
+        "dealer_gross": 0.07348472390743384,
+        "two_sided_spread": 0.4979775941543491,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.9965,
+          "sd": 0.011569400823039255,
+          "se": 0.0005173993339851558,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 55,
+          "mean": 0.3163274191799382,
+          "sd": 0.3026718542707715,
+          "se": 0.040812264504169714,
+          "median": 0.25,
+          "q05": 0.0,
+          "q95": 0.81875
+        },
+        "hold_pool_given_informed": {
+          "n": 55,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.008583333333333333,
+          "sd": 0.03468483848146644,
+          "se": 0.0015511531326631908,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.08333333333333333
+        },
+        "herd_given_informed": {
+          "n": 55,
+          "mean": 0.14497340855348173,
+          "sd": 0.14186925998274788,
+          "se": 0.01912964711362611,
+          "median": 0.13333333333333333,
+          "q05": 0.0,
+          "q95": 0.37454545454545446
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.002583333333333333,
+          "sd": 0.01658694191746132,
+          "se": 0.0007417905933256842,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.046,
+          "sd": 0.1443205967527571,
+          "se": 0.006454213297850005,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.4166666666666667
+        },
+        "wrong_herd_given_informed": {
+          "n": 55,
+          "mean": 0.04373160410593566,
+          "sd": 0.08515357226091036,
+          "se": 0.011482105341311902,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.23076923076923078
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.04759782608695652,
+          "sd": 0.1494824983608144,
+          "se": 0.006685060555625637,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.43478260869565216
+        },
+        "wrong_informed_given_trade": {
+          "n": 55,
+          "mean": 0.3775877613177078,
+          "sd": 0.30418435668840577,
+          "se": 0.04101621028855859,
+          "median": 0.3333333333333333,
+          "q05": 0.0,
+          "q95": 0.9185897435897435
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.1063227818897377,
+          "sd": 0.31364510198798207,
+          "se": 0.014026635377099646,
+          "median": 0.00016674165185326354,
+          "q05": 3.212185044089484e-05,
+          "q95": 0.9589029924736633
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.12018765443828504,
+          "sd": 0.18191979318089263,
+          "se": 0.008135700480103572,
+          "median": 0.054866083880295874,
+          "q05": 0.018361239564141207,
+          "q95": 0.6182127024727341
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.09647164847475048,
+          "sd": 0.32988516874251056,
+          "se": 0.014752913241544848,
+          "median": 1.6539741712938075e-06,
+          "q05": 2.126071091311578e-11,
+          "q95": 0.8074580938012491
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 2.3838743939440876,
+          "sd": 6.0002867207170505,
+          "se": 0.2683409798402524,
+          "median": 0.17666961057876546,
+          "q05": 0.0545986210971086,
+          "q95": 19.500504071947788
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.12607253652443065,
+          "sd": 0.33104497063719857,
+          "se": 0.014804781159083957,
+          "median": 0.00842546821267931,
+          "q05": 0.0022672346358676133,
+          "q95": 0.9957384193162163
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.35901859906135436,
+          "sd": 0.810281106388471,
+          "se": 0.036236872695367205,
+          "median": 0.08343569208434998,
+          "q05": 0.027710643293229954,
+          "q95": 2.1539652483536904
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.017473638843477905,
+          "sd": 0.013495709975771835,
+          "se": 0.0006035464982089572,
+          "median": 0.011767690400050275,
+          "q05": 0.007217900757184976,
+          "q95": 0.04848488379866575
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.016992820397004543,
+          "sd": 0.013423749948642932,
+          "se": 0.0006003283479624981,
+          "median": 0.011461720385869189,
+          "q05": 0.0060068003204698855,
+          "q95": 0.047420078267979185
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.0004808184464733571,
+          "sd": 0.0009548614346842886,
+          "se": 4.270270154094089e-05,
+          "median": 0.0001680194264289217,
+          "q05": 9.442422871431264e-05,
+          "q95": 0.003212047381611721
+        },
+        "private_value_info_loss": {
+          "n": 55,
+          "mean": 0.005371277162206966,
+          "sd": 0.005143900084641921,
+          "se": 0.0006936033459180484,
+          "median": 0.004327534106162153,
+          "q05": 0.0,
+          "q95": 0.013913022151311323
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 38.49216666666666,
+          "sd": 7.256911955204122,
+          "se": 0.32453896877134647,
+          "median": 41.0,
+          "q05": 18.791666666666668,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 25.517467653537054,
+          "sd": 75.2748244771157,
+          "se": 3.366392490503915,
+          "median": 0.04001799644478325,
+          "q05": 0.00770924410581476,
+          "q95": 230.13671819367917
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 0.07348472390743384,
+          "sd": 58.146117439105176,
+          "se": 2.600373424430503,
+          "median": 1.8863561519783139,
+          "q05": -56.96304979821893,
+          "q95": 39.36556488402987
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 0.4979775941543491,
+          "sd": 0.6392872387185935,
+          "se": 0.02858979445845821,
+          "median": 0.2458318909790702,
+          "q05": 0.08810651676984606,
+          "q95": 2.107843361025346
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 734,
+        "pool": 225,
+        "herd": 103,
+        "wrong_herd": 31,
+        "trades": 11958,
+        "demand": 11266,
+        "fulfilled": 11266,
+        "interventions": 0,
+        "T": 12000
+      }
+    },
+    {
+      "environment": "H-rare",
+      "policy": "random_event_matched",
+      "n": 500,
+      "metrics": {
+        "trade_rate": 0.9965,
+        "liquidity_fulfillment": 1.0,
+        "capacity_rate": 1.0,
+        "pool_given_informed": 0.28337874659400547,
+        "hold_pool_given_informed": 0.0,
+        "herd_rate": 0.007916666666666667,
+        "herd_given_informed": 0.12942779291553133,
+        "wrong_herd_rate": 0.0025,
+        "wrong_trade_rate": 0.0465,
+        "wrong_herd_given_informed": 0.04087193460490463,
+        "wrong_trade_given_trade": 0.04666332162568992,
+        "wrong_informed_given_trade": 0.3829479768786127,
+        "path_mse": 0.10631255092579689,
+        "expected_path_risk": 0.12114982871114577,
+        "terminal_mse": 0.0972776984657911,
+        "price_mae": 2.377213548640875,
+        "brier": 0.12544474855703344,
+        "log_loss": 0.3539827597595112,
+        "I_V_A": 0.01617555706900856,
+        "I_E_A": 0.015671936242504472,
+        "I_direction_weighted": 0.00050362082650408,
+        "private_value_info_loss": 0.004790434157297179,
+        "cost": 0.0055,
+        "surplus_per_turn": 38.4919375,
+        "score": 25.520512222191254,
+        "dealer_gross": 0.6309879579458249,
+        "two_sided_spread": 0.49639893310371047,
+        "inventory_util": null
+      },
+      "stats": {
+        "trade_rate": {
+          "n": 500,
+          "mean": 0.9965,
+          "sd": 0.011569400823039255,
+          "se": 0.0005173993339851558,
+          "median": 1.0,
+          "q05": 0.9583333333333334,
+          "q95": 1.0
+        },
+        "liquidity_fulfillment": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "capacity_rate": {
+          "n": 500,
+          "mean": 1.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 1.0,
+          "q05": 1.0,
+          "q95": 1.0
+        },
+        "pool_given_informed": {
+          "n": 55,
+          "mean": 0.2902484301513291,
+          "sd": 0.3040157950226602,
+          "se": 0.04099348143818614,
+          "median": 0.17647058823529413,
+          "q05": 0.0,
+          "q95": 0.8142045454545455
+        },
+        "hold_pool_given_informed": {
+          "n": 55,
+          "mean": 0.0,
+          "sd": 0.0,
+          "se": 0.0,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "herd_rate": {
+          "n": 500,
+          "mean": 0.007916666666666667,
+          "sd": 0.03341620876518908,
+          "se": 0.0014944182869857418,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.08333333333333333
+        },
+        "herd_given_informed": {
+          "n": 55,
+          "mean": 0.13295505663926716,
+          "sd": 0.14045450147146846,
+          "se": 0.018938881114881453,
+          "median": 0.08333333333333333,
+          "q05": 0.0,
+          "q95": 0.3699999999999999
+        },
+        "wrong_herd_rate": {
+          "n": 500,
+          "mean": 0.0025,
+          "sd": 0.016494602802766115,
+          "se": 0.0007376610625768718,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.0
+        },
+        "wrong_trade_rate": {
+          "n": 500,
+          "mean": 0.0465,
+          "sd": 0.14540951393348936,
+          "se": 0.0065029111546097,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.4166666666666667
+        },
+        "wrong_herd_given_informed": {
+          "n": 55,
+          "mean": 0.04266208538935812,
+          "sd": 0.0853297352797697,
+          "se": 0.011505859157929118,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.23076923076923078
+        },
+        "wrong_trade_given_trade": {
+          "n": 500,
+          "mean": 0.04813043478260869,
+          "sd": 0.1506302017535859,
+          "se": 0.006736387411710522,
+          "median": 0.0,
+          "q05": 0.0,
+          "q95": 0.43478260869565216
+        },
+        "wrong_informed_given_trade": {
+          "n": 55,
+          "mean": 0.38769900331397655,
+          "sd": 0.29669223094262603,
+          "se": 0.040005972259086184,
+          "median": 0.35714285714285715,
+          "q05": 0.0,
+          "q95": 0.9185897435897435
+        },
+        "path_mse": {
+          "n": 500,
+          "mean": 0.10631255092579689,
+          "sd": 0.3138364566612562,
+          "se": 0.014035193018244711,
+          "median": 0.00015389696980205221,
+          "q05": 2.725640654757621e-05,
+          "q95": 0.9589029924736633
+        },
+        "expected_path_risk": {
+          "n": 500,
+          "mean": 0.12114982871114577,
+          "sd": 0.1874835885229574,
+          "se": 0.008384520972058643,
+          "median": 0.051279581266782406,
+          "q05": 0.017206139438763354,
+          "q95": 0.6537944412675128
+        },
+        "terminal_mse": {
+          "n": 500,
+          "mean": 0.0972776984657911,
+          "sd": 0.3314585030763446,
+          "se": 0.014823274891980594,
+          "median": 4.0639479745792614e-07,
+          "q05": 1.0505713449076865e-11,
+          "q95": 0.8074580938012491
+        },
+        "price_mae": {
+          "n": 500,
+          "mean": 2.377213548640875,
+          "sd": 5.995787180089674,
+          "se": 0.2681397542660457,
+          "median": 0.16589058276095991,
+          "q05": 0.045798051853503816,
+          "q95": 19.500504071947788
+        },
+        "brier": {
+          "n": 500,
+          "mean": 0.12544474855703344,
+          "sd": 0.3243762492389048,
+          "se": 0.01450654687169211,
+          "median": 0.007490855891757621,
+          "q05": 0.0021246519875333576,
+          "q95": 0.8983858168692196
+        },
+        "log_loss": {
+          "n": 500,
+          "mean": 0.3539827597595112,
+          "sd": 0.7947541095894687,
+          "se": 0.03554248428878739,
+          "median": 0.07836341402769084,
+          "q05": 0.025970662804150266,
+          "q95": 2.069606714455082
+        },
+        "I_V_A": {
+          "n": 500,
+          "mean": 0.01617555706900856,
+          "sd": 0.013425907228102295,
+          "se": 0.0006004248244328501,
+          "median": 0.011119895597125857,
+          "q05": 0.0023522213347411188,
+          "q95": 0.04911266628780476
+        },
+        "I_E_A": {
+          "n": 500,
+          "mean": 0.015671936242504472,
+          "sd": 0.013324679749018105,
+          "se": 0.0005958977939443863,
+          "median": 0.010733104156156293,
+          "q05": 0.0021339043361274282,
+          "q95": 0.04866307528608741
+        },
+        "I_direction_weighted": {
+          "n": 500,
+          "mean": 0.00050362082650408,
+          "sd": 0.0009914392122556423,
+          "se": 4.4338509483249176e-05,
+          "median": 0.0001680194264289217,
+          "q05": 9.442422871431264e-05,
+          "q95": 0.0033326171425127364
+        },
+        "private_value_info_loss": {
+          "n": 55,
+          "mean": 0.004910872058757294,
+          "sd": 0.005137610806538108,
+          "se": 0.0006927552998315318,
+          "median": 0.002898251049627895,
+          "q05": 0.0,
+          "q95": 0.013865422988963632
+        },
+        "cost": {
+          "n": 500,
+          "mean": 0.0055,
+          "sd": 0.004979919597583559,
+          "se": 0.0002227087748536047,
+          "median": 0.01,
+          "q05": 0.0,
+          "q95": 0.01
+        },
+        "surplus_per_turn": {
+          "n": 500,
+          "mean": 38.4919375,
+          "sd": 7.2569071029823595,
+          "se": 0.3245387517733924,
+          "median": 40.999583333333334,
+          "q05": 18.79125,
+          "q95": 41.0
+        },
+        "score": {
+          "n": 500,
+          "mean": 25.520512222191254,
+          "sd": 75.32058945585122,
+          "se": 3.368439162572744,
+          "median": 0.0408025569566097,
+          "q05": 0.009356096378482323,
+          "q95": 230.13671819367917
+        },
+        "dealer_gross": {
+          "n": 500,
+          "mean": 0.6309879579458249,
+          "sd": 57.121374812737336,
+          "se": 2.5545455409905,
+          "median": 1.7781729776135973,
+          "q05": -49.009734397119665,
+          "q95": 39.689375433403576
+        },
+        "two_sided_spread": {
+          "n": 500,
+          "mean": 0.4963989331037104,
+          "sd": 0.6623351041760073,
+          "se": 0.02962052633643914,
+          "median": 0.22665206820512018,
+          "q05": 0.07804739930663186,
+          "q95": 2.223228427339801
+        },
+        "inventory_util": {
+          "n": 0,
+          "mean": null,
+          "sd": null,
+          "se": null,
+          "median": null,
+          "q05": null,
+          "q95": null
+        }
+      },
+      "counts": {
+        "informed": 734,
+        "pool": 208,
+        "herd": 95,
+        "wrong_herd": 30,
+        "trades": 11958,
+        "demand": 11266,
+        "fulfilled": 11266,
+        "interventions": 275,
+        "T": 12000
+      }
+    }
+  ],
+  "note": "Matched random activation calibrated on training only; realized cost may differ in other environments. Not a real-market validation."
+}

@@ -1,0 +1,161 @@
+[
+  {
+    "id": "normal",
+    "name": "Thị trường cơ bản",
+    "description": "Xem dealer học từ từng lệnh mua và bán.",
+    "seed": 10000,
+    "config": {
+      "T": 24
+    }
+  },
+  {
+    "id": "rare",
+    "name": "Biến cố hiếm",
+    "description": "Trước phiên, thị trường chỉ gán 3% cho khả năng có biến cố.",
+    "seed": 10035,
+    "config": {
+      "T": 24,
+      "event": 0.03,
+      "mu": 0.5,
+      "qs": [
+        0.6
+      ]
+    }
+  },
+  {
+    "id": "known",
+    "name": "Đã biết có biến cố",
+    "description": "Thị trường còn phải suy ra chiều của biến cố.",
+    "seed": 10003,
+    "config": {
+      "T": 24,
+      "event": 1,
+      "mu": 0.5,
+      "policy": "fixed_sign",
+      "tick": 5
+    }
+  },
+  {
+    "id": "shared",
+    "name": "Thông tin chung",
+    "description": "Một phần tín hiệu đến từ cùng nguồn.",
+    "seed": 10027,
+    "config": {
+      "T": 24,
+      "event": 0.35,
+      "mu": 0.65,
+      "qs": [
+        0.55
+      ],
+      "rho": 0.5
+    }
+  },
+  {
+    "id": "mixed",
+    "name": "Chất lượng tín hiệu khác nhau",
+    "description": "Đối chiếu quyết định của hai nhóm chất lượng.",
+    "seed": 10003,
+    "config": {
+      "T": 24,
+      "event": 0.6,
+      "mu": 0.6,
+      "qs": [
+        0.6,
+        0.9
+      ],
+      "regime": [
+        0.5,
+        0.5
+      ],
+      "mix": [
+        [
+          0.9,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ]
+    }
+  },
+  {
+    "id": "limited",
+    "name": "Dealer giới hạn tồn kho",
+    "description": "Quan sát khi báo giá một phía tạm thời đóng.",
+    "seed": 10001,
+    "config": {
+      "T": 24,
+      "cap": 2
+    }
+  },
+  {
+    "id": "stress",
+    "name": "Thị trường căng thẳng",
+    "description": "Tín hiệu chung, khó phân biệt và giới hạn tồn kho.",
+    "seed": 10027,
+    "config": {
+      "T": 24,
+      "event": 0.35,
+      "mu": 0.65,
+      "qs": [
+        0.55
+      ],
+      "rho": 0.5,
+      "cap": 2,
+      "policy": "pool_event",
+      "budget": 2
+    }
+  },
+  {
+    "id": "herding",
+    "name": "Bầy đàn nội sinh",
+    "description": "Phiên được chọn vì Engine ghi nhận tác nhân có tin đảo chiến lược theo xu hướng.",
+    "seed": 10039,
+    "config": {
+      "T": 34,
+      "event": 0.1,
+      "mu": 0.2,
+      "qs": [
+        0.6
+      ],
+      "policy": "none"
+    }
+  },
+  {
+    "id": "benefit",
+    "name": "Kiểm chứng giảm sai số",
+    "description": "Phiên được chọn vì Pooling + VOI giảm MSE đường đi của giá kỳ vọng.",
+    "seed": 10001,
+    "config": {
+      "T": 24,
+      "event": 0.35,
+      "mu": 0.65,
+      "qs": [
+        0.55
+      ],
+      "rho": 0.5,
+      "cap": 2,
+      "policy": "pool_voi",
+      "budget": 2
+    }
+  },
+  {
+    "id": "harm",
+    "name": "Kiểm chứng tăng sai số",
+    "description": "Phiên được chọn vì Pooling + VOI làm MSE đường đi tăng.",
+    "seed": 10003,
+    "config": {
+      "T": 24,
+      "event": 0.35,
+      "mu": 0.65,
+      "qs": [
+        0.55
+      ],
+      "rho": 0.5,
+      "cap": 2,
+      "policy": "pool_voi",
+      "budget": 2
+    }
+  }
+]
